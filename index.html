@@ -6,7 +6,7 @@
     <title>Найди своего Джерри — Find Your Jerry</title>
     <!-- Подключение Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключение шрифтов Rubik (округлый комиксный) и Inter -->
+    <!-- Подключение шрифтов Rubik и Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
@@ -19,16 +19,16 @@
                 extend: {
                     colors: {
                         jerry: {
-                            olive: '#465B26',       // Цвет поло Джерри
-                            oliveDark: '#34451B',   // Темный оливковый для ховера
-                            brown: '#5C4026',       // Коричневая полоска на поло
-                            sand: '#CBB58E',        // Бежево-песочная полоска на поло
-                            sandLight: '#F3ECE0',   // Светлый теплый фон карточки
-                            bg: '#FAF7F2',          // Уютный кремовый фон приложения
-                            jeans: '#9EC5F8',       // Нежно-голубой цвет джинсов
-                            jeansLight: '#DCEBFE',  // Светло-голубой акцент
-                            peach: '#F4C8B4',       // Мягкий персиково-телесный
-                            ink: '#1A1A1A'          // Темный контур рисовки
+                            olive: '#465B26',
+                            oliveDark: '#36471D',
+                            brown: '#5C4026',
+                            sand: '#CBB58E',
+                            sandLight: '#F5F0E6',
+                            bg: '#F8F7F4',
+                            jeans: '#9EC5F8',
+                            jeansLight: '#EAF2FE',
+                            peach: '#F4C8B4',
+                            ink: '#1C201A'
                         }
                     },
                     fontFamily: {
@@ -36,9 +36,9 @@
                         comic: ['Rubik', 'sans-serif'],
                     },
                     boxShadow: {
-                        'comic': '4px 4px 0px 0px #1A1A1A',
-                        'comic-sm': '2px 2px 0px 0px #1A1A1A',
-                        'comic-lg': '6px 6px 0px 0px #1A1A1A',
+                        'soft': '0 10px 30px -12px rgba(28, 32, 26, 0.12), 0 2px 6px -1px rgba(28, 32, 26, 0.06)',
+                        'card': '0 4px 16px -4px rgba(28, 32, 26, 0.07), 0 1px 3px 0 rgba(28, 32, 26, 0.04)',
+                        'float': '0 20px 50px -12px rgba(28, 32, 26, 0.22)',
                     }
                 }
             }
@@ -46,55 +46,71 @@
     </script>
 
     <style>
-        /* Базовые стили в духе мультсериала с четкими контурами */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
         body {
-            background-color: #E8E2D5;
-            color: #1A1A1A;
+            background: radial-gradient(circle at top, #EFECE4 0%, #E3DED2 100%);
+            color: #1C201A;
             -webkit-tap-highlight-color: transparent;
         }
 
-        .comic-border {
-            border: 2.5px solid #1A1A1A;
+        .glass-surface {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
-        .comic-btn {
-            border: 2.5px solid #1A1A1A;
-            box-shadow: 3px 3px 0px 0px #1A1A1A;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        .modern-card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(28, 32, 26, 0.1);
+            box-shadow: 0 4px 16px -4px rgba(28, 32, 26, 0.07), 0 1px 3px 0 rgba(28, 32, 26, 0.04);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
-        .comic-btn:hover {
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px 0px #1A1A1A;
+        .modern-card:hover {
+            border-color: rgba(70, 91, 38, 0.28);
+            box-shadow: 0 10px 24px -6px rgba(28, 32, 26, 0.1), 0 2px 6px -1px rgba(28, 32, 26, 0.05);
         }
 
-        .comic-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px 0px #1A1A1A;
+        .action-btn {
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease, opacity 0.16s ease;
         }
 
-        /* Фирменный паттерн поло Джерри (оливковый + коричневая и песочная полосы) */
-        .jerry-polo-stripe {
-            background: linear-gradient(
-                to bottom,
-                #465B26 0%,
-                #465B26 62%,
-                #5C4026 62%,
-                #5C4026 81%,
-                #CBB58E 81%,
-                #CBB58E 100%
-            );
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
         }
 
-        /* Плавная анимация появления вкладок */
+        .action-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        /* Полосы как на футболке Джерри */
+        .jerry-polo-header {
+            background: linear-gradient(135deg, #4E662B 0%, #465B26 65%, #3A4C1F 100%);
+            position: relative;
+        }
+
+        .jerry-polo-header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 8px;
+            background: linear-gradient(to bottom, #5C4026 0%, #5C4026 50%, #CBB58E 50%, #CBB58E 100%);
+        }
+
         .tab-panel {
-            animation: fadeSlideUp 0.25s ease-out forwards;
+            animation: fadeSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
-                transform: translateY(8px);
+                transform: translateY(6px);
             }
             to {
                 opacity: 1;
@@ -102,7 +118,6 @@
             }
         }
 
-        /* Скрытие скроллбара для горизонтальных тегов */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -111,179 +126,649 @@
             scrollbar-width: none;
         }
 
-        /* Пульсация для кнопки SOS */
-        @keyframes softPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+        /* Нормальный расчёт высоты экрана чата внутри контейнера приложения */
+        .chat-screen {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 64px);
+            min-height: 540px;
+            overflow: hidden;
         }
-        .sos-pulse {
-            animation: softPulse 2.8s infinite ease-in-out;
+
+        @media (min-width: 768px) {
+            .chat-screen {
+                height: 770px;
+                min-height: 0;
+            }
         }
+    </style>
+
+    <!-- TACTILE EDITORIAL REDESIGN -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <style id="tactile-editorial-theme">
+      :root {
+        --paper: #f5f0e5;
+        --paper-light: #fbf8f0;
+        --ink: #292b23;
+        --moss: #52634a;
+        --moss-dark: #3e4d38;
+        --clay: #d98670;
+        --rose: #e8b8a9;
+        --mustard: #d7ad5e;
+        --line: rgba(57, 57, 43, .16);
+      }
+      * { -webkit-font-smoothing: antialiased; }
+      body {
+        background:
+          radial-gradient(ellipse at 12% 8%, rgba(223,190,157,.28), transparent 34%),
+          radial-gradient(ellipse at 90% 82%, rgba(174,184,153,.22), transparent 36%),
+          #e9e3d7 !important;
+        color: var(--ink) !important;
+        font-family: 'DM Sans', sans-serif !important;
+      }
+      #app-shell {
+        background-color: var(--paper) !important;
+        background-image:
+          radial-gradient(rgba(83,68,46,.055) .65px, transparent .65px),
+          linear-gradient(115deg, rgba(255,255,255,.32), transparent 42%, rgba(190,166,130,.07)) !important;
+        background-size: 7px 7px, 100% 100% !important;
+        border: 1px solid rgba(75,64,48,.22) !important;
+        box-shadow: 0 28px 80px rgba(49,43,33,.18) !important;
+      }
+      h1,h2,h3,h4,.font-comic {
+        font-family: 'Fraunces', Georgia, serif !important;
+        letter-spacing: -.035em !important;
+      }
+      .jerry-polo-header {
+        background:
+          radial-gradient(circle at 88% 18%, rgba(216,134,112,.18) 0 48px, transparent 49px),
+          repeating-linear-gradient(0deg, rgba(75,73,55,.025) 0 1px, transparent 1px 4px),
+          #e9e2d2 !important;
+        color: var(--ink) !important;
+        padding-top: 20px !important;
+        padding-bottom: 22px !important;
+        border-bottom: 1px solid var(--line);
+      }
+      .jerry-polo-header::after {
+        height: 8px !important;
+        background: linear-gradient(to bottom, #6b4c2e 0%, #6b4c2e 50%, #cbb388 50%, #cbb388 100%) !important;
+      }
+      .jerry-polo-header .text-white { color: var(--ink) !important; }
+      .jerry-polo-header .bg-jerry-peach {
+        background: #d9b3a1 !important;
+        border-radius: 50% !important;
+        box-shadow: 2px 3px 0 rgba(71,56,40,.12) !important;
+      }
+      .jerry-polo-header button.bg-white,
+      .jerry-polo-header .glass-surface {
+        background: rgba(255,252,244,.78) !important;
+        border: 1px solid rgba(79,71,55,.18) !important;
+        color: var(--ink) !important;
+        box-shadow: 0 2px 0 rgba(67,57,40,.05) !important;
+      }
+      .jerry-polo-header .text-jerry-olive { color: var(--moss) !important; }
+      #main-content { background: transparent !important; }
+      .modern-card {
+        background-color: rgba(255,252,245,.9) !important;
+        background-image:
+          radial-gradient(rgba(91,74,49,.055) .7px, transparent .7px),
+          linear-gradient(135deg, rgba(255,255,255,.5), transparent 60%) !important;
+        background-size: 8px 8px, 100% 100% !important;
+        border: 1px solid rgba(79,69,51,.18) !important;
+        border-radius: 22px !important;
+        box-shadow: 0 3px 0 rgba(76,62,43,.055), 0 9px 24px rgba(69,58,42,.055) !important;
+      }
+      .modern-card:hover {
+        border-color: rgba(82,99,74,.35) !important;
+        box-shadow: 0 4px 0 rgba(76,62,43,.05), 0 13px 28px rgba(69,58,42,.09) !important;
+      }
+      #tab-quiz > .modern-card:first-child {
+        background:
+          radial-gradient(circle at 92% 18%, rgba(215,173,94,.22) 0 54px, transparent 55px),
+          repeating-linear-gradient(0deg, rgba(82,72,54,.025) 0 1px, transparent 1px 4px),
+          #e8dfcb !important;
+        border: 1px solid rgba(99,80,54,.18) !important;
+      }
+      #tab-quiz > .modern-card:first-child h2 { font-size: 26px !important; line-height: 1.08 !important; }
+      .bg-jerry-olive, .bg-jerry-oliveDark {
+        background-color: var(--moss) !important;
+        color: #fffaf0 !important;
+      }
+      .bg-jerry-olive:hover, .hover\:bg-jerry-oliveDark:hover { background-color: var(--moss-dark) !important; }
+      .text-jerry-olive { color: var(--moss) !important; }
+      .text-jerry-brown { color: #9a604b !important; }
+      .bg-jerry-jeansLight, .bg-jerry-jeans, .bg-jerry-sandLight {
+        background-color: #e7e8d9 !important;
+      }
+      .bg-jerry-peach { background-color: #efd0c1 !important; }
+      .border-jerry-jeans { border-color: #c4cbb2 !important; }
+      .border-jerry-ink\/10, .border-jerry-ink\/15 { border-color: var(--line) !important; }
+      button {
+        letter-spacing: -.01em;
+      }
+      .action-btn {
+        transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease !important;
+      }
+      .action-btn:active:not(:disabled) { transform: scale(.985) !important; }
+      #quiz-options button {
+        background: rgba(255,252,245,.9) !important;
+        border: 1px solid rgba(79,69,51,.18) !important;
+        border-radius: 15px !important;
+        padding: 14px !important;
+      }
+      .filter-chip, #mode-peers-btn, #mode-groups-btn {
+        border-radius: 999px !important;
+      }
+      #matches-list .modern-card { background-color: rgba(255,252,245,.94) !important; }
+      #chat-messages {
+        min-height: 0;
+        flex: 1 1 auto;
+        background:
+          radial-gradient(rgba(91,74,49,.045) .7px, transparent .7px),
+          #f9f5eb !important;
+        background-size: 8px 8px !important;
+      }
+      #chat-input, input, textarea {
+        background-color: #fffdf7 !important;
+        border-color: rgba(79,69,51,.2) !important;
+        border-radius: 14px !important;
+      }
+      nav.glass-surface {
+        background: rgba(247,242,231,.94) !important;
+        backdrop-filter: blur(16px) !important;
+        border-top: 1px solid var(--line) !important;
+      }
+      nav .nav-btn { border-radius: 15px !important; }
+      nav .nav-btn.bg-jerry-jeansLight {
+        background: #e2e5d4 !important;
+        box-shadow: inset 0 0 0 1px rgba(82,99,74,.12) !important;
+      }
+      #profile-modal > div, #crisis-modal > div, #garage-modal > div {
+        background-color: var(--paper-light) !important;
+        background-image: radial-gradient(rgba(91,74,49,.05) .7px, transparent .7px) !important;
+        background-size: 8px 8px !important;
+        border: 1px solid rgba(79,69,51,.2) !important;
+      }
+      #profile-modal > div > div:first-child,
+      #crisis-modal > div > div:first-child {
+        background: #e8e1d1 !important;
+      }
+      #toast-box { background: var(--moss-dark) !important; }
+      .shadow-float { box-shadow: 0 24px 70px rgba(40,37,29,.22) !important; }
+      #chat-threads-list > button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        text-align: left;
+        background: rgba(255,252,245,.72);
+        transition: background .18s ease;
+      }
+      #chat-threads-list > button:active { background: #e9e6d8; }
+      #chat-threads-list .thread-avatar {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #4f6345;
+        background: #e4e6d8;
+        border: 1px solid #d5d7c8;
+      }
+      #chat-threads-list .thread-preview {
+        color: #777568;
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      @media (min-width: 768px) {
+        body { padding-top: 24px; padding-bottom: 24px; }
+        #app-shell { border-radius: 30px !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      }
+
+      /* НЕОНОВАЯ ТЕМА В СТИЛЕ МУЛЬТА */
+      body.acid-toon-theme {
+        background:
+          radial-gradient(circle at 50% 25%, rgba(164, 255, 22, 0.24), transparent 52%),
+          radial-gradient(circle at 18% 85%, rgba(0, 229, 255, 0.16), transparent 45%),
+          #090b0c !important;
+        color: #f4ffdf !important;
+      }
+      body.acid-toon-theme #app-shell {
+        background-color: #0e1211 !important;
+        background-image:
+          radial-gradient(circle at 50% 0%, rgba(168, 255, 0, 0.14), transparent 55%),
+          radial-gradient(rgba(168, 255, 0, 0.08) 1px, transparent 1px) !important;
+        background-size: 100% 100%, 14px 14px !important;
+        border: 2px solid #a8ff00 !important;
+        box-shadow: 0 0 0 2px #090b0c, 0 0 42px rgba(168, 255, 0, 0.28) !important;
+        color: #f4ffdf !important;
+      }
+      body.acid-toon-theme h1,
+      body.acid-toon-theme h2,
+      body.acid-toon-theme h3,
+      body.acid-toon-theme h4,
+      body.acid-toon-theme .font-comic {
+        font-family: 'Rubik', sans-serif !important;
+        letter-spacing: -0.02em !important;
+        color: #f5ffe3 !important;
+      }
+      body.acid-toon-theme .jerry-polo-header {
+        background:
+          radial-gradient(circle at 82% 20%, rgba(168, 255, 0, 0.28), transparent 55%),
+          linear-gradient(135deg, #121a12 0%, #182616 100%) !important;
+        color: #b8ff2c !important;
+        border-bottom: 2px solid #a8ff00 !important;
+      }
+      body.acid-toon-theme .jerry-polo-header::after {
+        height: 8px !important;
+        background: linear-gradient(to right, #a8ff00 0%, #a8ff00 50%, #00e5ff 50%, #00e5ff 100%) !important;
+      }
+      body.acid-toon-theme .jerry-polo-header .text-white,
+      body.acid-toon-theme #header-profile-sub {
+        color: #d9ff8c !important;
+      }
+      body.acid-toon-theme .jerry-polo-header .bg-jerry-peach {
+        background: #a8ff00 !important;
+        border-color: #090b0c !important;
+        box-shadow: 0 0 14px rgba(168, 255, 0, 0.55) !important;
+      }
+      body.acid-toon-theme .jerry-polo-header button.bg-white,
+      body.acid-toon-theme .jerry-polo-header .glass-surface {
+        background: rgba(16, 23, 18, 0.92) !important;
+        border: 1.5px solid #a8ff00 !important;
+        color: #e8ffba !important;
+        box-shadow: 0 0 12px rgba(168, 255, 0, 0.16) !important;
+      }
+      body.acid-toon-theme .modern-card,
+      body.acid-toon-theme #matches-list .modern-card,
+      body.acid-toon-theme #matches-list article.bg-white {
+        background-color: #141b17 !important;
+        background-image: radial-gradient(circle at 95% 10%, rgba(0, 229, 255, 0.07), transparent 45%) !important;
+        border: 1.5px solid rgba(168, 255, 0, 0.42) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 229, 255, 0.08) !important;
+        color: #eefad6 !important;
+      }
+      body.acid-toon-theme .modern-card:hover {
+        border-color: #a8ff00 !important;
+        box-shadow: 0 0 22px rgba(168, 255, 0, 0.22) !important;
+      }
+      body.acid-toon-theme #tab-quiz > .modern-card:first-child {
+        background:
+          radial-gradient(circle at 88% 22%, rgba(168, 255, 0, 0.28), transparent 52%),
+          linear-gradient(135deg, #162417 0%, #101b1e 100%) !important;
+        border: 1.5px solid #a8ff00 !important;
+      }
+      body.acid-toon-theme #tab-quiz > .modern-card:first-child > span,
+      body.acid-toon-theme #tab-quiz > .modern-card:first-child > span span {
+        background-color: #1d2e1f !important;
+        color: #b8ff38 !important;
+        border-color: rgba(168, 255, 0, 0.55) !important;
+      }
+      body.acid-toon-theme #quiz-result-card > div:nth-child(3) {
+        background-color: #101813 !important;
+        border-color: rgba(168, 255, 0, 0.35) !important;
+      }
+      body.acid-toon-theme #quiz-result-card > div:nth-child(3) > div:first-child,
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(6) > div:first-child {
+        color: #9de855 !important;
+      }
+      body.acid-toon-theme #quiz-result-card #result-tags span,
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(5) span {
+        background-color: #18271b !important;
+        color: #b8ff38 !important;
+        border-color: rgba(168, 255, 0, 0.5) !important;
+      }
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(2) {
+        background-color: #0e1511 !important;
+        color: #e4f8c2 !important;
+        border-color: rgba(168, 255, 0, 0.32) !important;
+      }
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(6) span,
+      body.acid-toon-theme #chat-partner-triggers span.bg-jerry-peach\/65 {
+        background-color: #112329 !important;
+        color: #7ef6ff !important;
+        border-color: rgba(0, 229, 255, 0.5) !important;
+      }
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(7) {
+        background-color: #101813 !important;
+        color: #d8f3b0 !important;
+        border: 1px solid rgba(168, 255, 0, 0.28) !important;
+      }
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(1) > div:last-child {
+        background-color: #101813 !important;
+        border-color: rgba(168, 255, 0, 0.45) !important;
+      }
+      body.acid-toon-theme #matches-list .modern-card > div:nth-child(1) > div:last-child > div:last-child {
+        color: #a9c782 !important;
+      }
+      body.acid-toon-theme #tab-chat .bg-\[\#e6e5d7\],
+      body.acid-toon-theme #tab-chat .bg-\[\#e8e2d2\] {
+        background-color: #152119 !important;
+        color: #e5f9c3 !important;
+        border-color: rgba(168, 255, 0, 0.4) !important;
+      }
+      body.acid-toon-theme #tab-chat .bg-\[\#e8e2d2\] .text-jerry-olive,
+      body.acid-toon-theme #tab-chat .bg-\[\#e6e5d7\] {
+        color: #a8ff00 !important;
+      }
+      body.acid-toon-theme #tab-chat .text-jerry-ink\/45,
+      body.acid-toon-theme #tab-chat .text-jerry-ink\/60,
+      body.acid-toon-theme #tab-chat .text-jerry-ink\/70 {
+        color: #c7e39c !important;
+      }
+      body.acid-toon-theme #tab-chat .divide-\[\#ddd7c8\] {
+        border-color: rgba(168, 255, 0, 0.25) !important;
+      }
+      body.acid-toon-theme .text-jerry-ink,
+      body.acid-toon-theme .text-jerry-ink\/85,
+      body.acid-toon-theme .text-jerry-ink\/80,
+      body.acid-toon-theme .text-jerry-ink\/75,
+      body.acid-toon-theme .text-jerry-ink\/70,
+      body.acid-toon-theme .text-jerry-ink\/65,
+      body.acid-toon-theme .text-jerry-ink\/60,
+      body.acid-toon-theme .text-jerry-ink\/55,
+      body.acid-toon-theme .text-jerry-ink\/50 {
+        color: #d8ebb8 !important;
+      }
+      body.acid-toon-theme .bg-jerry-olive,
+      body.acid-toon-theme .bg-jerry-oliveDark,
+      body.acid-toon-theme .hover\:bg-jerry-oliveDark:hover {
+        background-color: #a8ff00 !important;
+        color: #090c08 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 16px rgba(168, 255, 0, 0.45) !important;
+      }
+      body.acid-toon-theme .text-jerry-olive {
+        color: #a8ff00 !important;
+      }
+      body.acid-toon-theme .text-jerry-brown {
+        color: #2ce8ff !important;
+      }
+      body.acid-toon-theme .bg-jerry-jeansLight,
+      body.acid-toon-theme .bg-jerry-jeans,
+      body.acid-toon-theme .bg-jerry-sandLight,
+      body.acid-toon-theme .bg-jerry-bg {
+        background-color: #19231d !important;
+        color: #e8ffba !important;
+        border-color: rgba(168, 255, 0, 0.35) !important;
+      }
+      body.acid-toon-theme #chat-partner-avatar {
+        background-color: #18261d !important;
+        color: #a8ff00 !important;
+        border-color: #a8ff00 !important;
+      }
+      body.acid-toon-theme .bg-jerry-peach {
+        background-color: #112329 !important;
+        color: #7cf4ff !important;
+        border-color: rgba(0, 229, 255, 0.5) !important;
+      }
+      body.acid-toon-theme #quiz-options button {
+        background: #141c17 !important;
+        border: 1.5px solid rgba(168, 255, 0, 0.35) !important;
+        color: #eefad6 !important;
+      }
+      body.acid-toon-theme #quiz-options button .bg-white {
+        background: #0d1310 !important;
+        color: #a8ff00 !important;
+        border-color: rgba(168, 255, 0, 0.4) !important;
+      }
+      body.acid-toon-theme .filter-chip {
+        background: #141c17 !important;
+        color: #d8ebb8 !important;
+        border-color: rgba(168, 255, 0, 0.3) !important;
+      }
+      body.acid-toon-theme .filter-chip.bg-jerry-jeans {
+        background: #a8ff00 !important;
+        color: #090c08 !important;
+        border-color: #a8ff00 !important;
+      }
+      body.acid-toon-theme #chat-conversation-view {
+        background-color: #0d1210 !important;
+      }
+      body.acid-toon-theme .chat-top-bar {
+        background: #131c16 !important;
+        border-bottom: 1.5px solid rgba(168, 255, 0, 0.45) !important;
+        color: #eefad6 !important;
+      }
+      body.acid-toon-theme .chat-top-bar button {
+        background: #1a261e !important;
+        border-color: rgba(168, 255, 0, 0.4) !important;
+        color: #a8ff00 !important;
+      }
+      body.acid-toon-theme #chat-messages {
+        background-color: #0b0f0d !important;
+        background-image: radial-gradient(rgba(168, 255, 0, 0.09) 1px, transparent 1px) !important;
+        background-size: 14px 14px !important;
+      }
+      body.acid-toon-theme #chat-messages .bg-jerry-sandLight\/85 {
+        background-color: #152019 !important;
+        color: #d6f5a3 !important;
+        border: 1px solid rgba(168, 255, 0, 0.35) !important;
+      }
+      body.acid-toon-theme #chat-messages .bg-white {
+        background-color: #17221b !important;
+        color: #e9ffbf !important;
+        border-color: rgba(0, 229, 255, 0.35) !important;
+      }
+      body.acid-toon-theme .chat-composer-bar {
+        background: #121a15 !important;
+        border-top: 1.5px solid rgba(168, 255, 0, 0.35) !important;
+      }
+      body.acid-toon-theme .chat-composer-bar button.rounded-full {
+        background: #19251e !important;
+        border-color: rgba(0, 229, 255, 0.4) !important;
+        color: #7cf4ff !important;
+      }
+      body.acid-toon-theme #chat-threads-list > button {
+        background: #141c17 !important;
+        color: #eefad6 !important;
+      }
+      body.acid-toon-theme #chat-threads-list > button:active {
+        background: #1d2921 !important;
+      }
+      body.acid-toon-theme #chat-threads-list .thread-avatar {
+        background: rgba(168, 255, 0, 0.16) !important;
+        color: #a8ff00 !important;
+        border-color: #a8ff00 !important;
+      }
+      body.acid-toon-theme #chat-threads-list .thread-preview {
+        color: #a6c484 !important;
+      }
+      body.acid-toon-theme #chat-input,
+      body.acid-toon-theme input,
+      body.acid-toon-theme textarea {
+        background-color: #0c110e !important;
+        color: #f4ffdf !important;
+        border-color: rgba(168, 255, 0, 0.45) !important;
+      }
+      body.acid-toon-theme nav.glass-surface {
+        background: rgba(14, 20, 16, 0.96) !important;
+        border-top: 1.5px solid rgba(168, 255, 0, 0.45) !important;
+      }
+      body.acid-toon-theme nav .nav-btn {
+        color: #b7d48e !important;
+      }
+      body.acid-toon-theme nav .nav-btn.bg-jerry-jeansLight {
+        background: rgba(168, 255, 0, 0.2) !important;
+        color: #a8ff00 !important;
+        box-shadow: inset 0 0 0 1px #a8ff00 !important;
+      }
+      body.acid-toon-theme #profile-modal > div,
+      body.acid-toon-theme #crisis-modal > div,
+      body.acid-toon-theme #garage-modal > div {
+        background-color: #101713 !important;
+        background-image: radial-gradient(rgba(168, 255, 0, 0.08) 1px, transparent 1px) !important;
+        background-size: 14px 14px !important;
+        border: 1.5px solid #a8ff00 !important;
+        color: #eefad6 !important;
+      }
+      body.acid-toon-theme #profile-modal > div > div:first-child,
+      body.acid-toon-theme #crisis-modal > div > div:first-child {
+        background: #17231b !important;
+        border-bottom: 1.5px solid rgba(168, 255, 0, 0.4) !important;
+      }
+      body.acid-toon-theme #toast-box {
+        background: #a8ff00 !important;
+        color: #090c08 !important;
+        font-weight: 700 !important;
+      }
     </style>
 </head>
 <body class="min-h-screen flex justify-center items-start md:py-6 font-sans antialiased">
 
-    <!-- Главный контейнер мобильного/веб приложения -->
-    <div id="app-shell" class="w-full max-w-md md:max-w-lg bg-jerry-bg min-h-screen md:min-h-[840px] md:max-h-[900px] md:rounded-3xl comic-border md:shadow-comic-lg flex flex-col relative overflow-hidden">
+    <!-- Главный контейнер приложения -->
+    <div id="app-shell" class="w-full max-w-md md:max-w-lg bg-jerry-bg min-h-screen md:min-h-[840px] md:max-h-[900px] md:rounded-[32px] border border-jerry-ink/10 md:shadow-float flex flex-col relative overflow-hidden">
 
-        <!-- ШАПКА ПРИЛОЖЕНИЯ (Стилизована под поло Джерри) -->
-        <header class="jerry-polo-stripe text-white px-4 pt-4 pb-5 border-b-[2.5px] border-jerry-ink shrink-0 z-20">
-            <div class="flex items-center justify-between gap-2">
-                <!-- Логотип и аватарка (открывает профиль) -->
-                <div class="flex items-center gap-2.5 cursor-pointer" onclick="openProfileModal()">
-                    <!-- SVG Аватар Джерри -->
-                    <div class="w-11 h-11 rounded-2xl bg-jerry-peach comic-border shadow-comic-sm flex items-center justify-center overflow-hidden shrink-0">
+        <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+        <header id="app-top-header" class="jerry-polo-header text-white px-4 pt-4 pb-5 shrink-0 z-20">
+            <div class="flex items-center justify-between gap-2.5">
+                <!-- Аватарка и название (открывает профиль) -->
+                <div class="flex items-center gap-3 cursor-pointer group min-w-0" onclick="openProfileModal()">
+                    <div class="w-11 h-11 rounded-2xl bg-jerry-peach ring-2 ring-white/80 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform group-hover:scale-105">
                         <svg viewBox="0 0 64 64" class="w-10 h-10">
-                            <!-- Волосы Джерри -->
-                            <path d="M16 24 C16 10, 48 10, 48 24 C48 18, 42 15, 32 15 C22 15, 16 18, 16 24 Z" fill="#5C4026" stroke="#1A1A1A" stroke-width="2.5"/>
-                            <!-- Голова -->
-                            <rect x="18" y="16" width="28" height="36" rx="14" fill="#F4C8B4" stroke="#1A1A1A" stroke-width="2.5"/>
-                            <!-- Глаза -->
-                            <circle cx="26" cy="30" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
-                            <circle cx="38" cy="30" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
-                            <circle cx="27" cy="29" r="1.3" fill="#1A1A1A"/>
-                            <circle cx="39" cy="29" r="1.3" fill="#1A1A1A"/>
-                            <!-- Брови домиком -->
-                            <path d="M22 22 L29 24" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M42 22 L35 24" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
-                            <!-- Нос -->
-                            <path d="M32 31 L30 37 L34 37" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Спокойная улыбка -->
-                            <path d="M27 43 Q32 45 37 42" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M16 24 C16 10, 48 10, 48 24 C48 18, 42 15, 32 15 C22 15, 16 18, 16 24 Z" fill="#5C4026" stroke="#1A1A1A" stroke-width="2.2"/>
+                            <rect x="18" y="16" width="28" height="36" rx="14" fill="#F4C8B4" stroke="#1A1A1A" stroke-width="2.2"/>
+                            <circle cx="26" cy="30" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+                            <circle cx="38" cy="30" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+                            <circle cx="27" cy="29" r="1.4" fill="#1A1A1A"/>
+                            <circle cx="39" cy="29" r="1.4" fill="#1A1A1A"/>
+                            <path d="M22 22 L29 24" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M42 22 L35 24" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M32 31 L30 37 L34 37" fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M27 43 Q32 45 37 42" fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <div>
-                        <h1 class="font-comic font-extrabold text-lg leading-tight tracking-tight drop-shadow-[1px_1px_0px_#1A1A1A]">
+                    <div class="min-w-0">
+                        <h1 class="font-comic font-bold text-lg leading-tight tracking-tight text-white truncate">
                             Найди своего Джерри
                         </h1>
-                        <p id="header-profile-sub" class="text-[11px] font-medium text-jerry-sandLight/95 leading-none mt-0.5">
+                        <p id="header-profile-sub" class="text-[11px] font-medium text-white/80 leading-tight mt-0.5 truncate">
                             Спокойное общение • Поддержка равных
                         </p>
                     </div>
                 </div>
 
-                <!-- МОДУЛЬ 4: Постоянная кнопка SOS / Безопасный гараж -->
+                <!-- Кнопка Помощи -->
                 <button onclick="openCrisisModal()" aria-label="Помощь и восстановление"
-                    class="sos-pulse bg-jerry-peach hover:bg-[#f7d4c4] text-jerry-ink px-3 py-2 rounded-xl comic-btn flex items-center gap-1.5 font-comic font-bold text-xs shrink-0">
-                    <i data-lucide="shield-heart" class="w-4 h-4 text-jerry-brown stroke-[2.5]"></i>
+                    class="action-btn bg-white/95 hover:bg-white text-jerry-ink px-3 py-2 rounded-xl shadow-sm border border-white/60 flex items-center gap-1.5 font-semibold text-xs shrink-0">
+                    <i data-lucide="shield-heart" class="w-4 h-4 text-jerry-brown"></i>
                     <span>Помощь</span>
                 </button>
             </div>
 
-            <!-- Плашка текущего статуса пользователя (обновляется после квиза) -->
-            <div id="user-status-bar" class="mt-3 bg-jerry-bg/95 text-jerry-ink px-3 py-1.5 rounded-xl comic-border flex items-center justify-between text-xs">
+            <!-- Плашка текущего статуса пользователя -->
+            <div id="user-status-bar" class="mt-3 glass-surface text-jerry-ink px-3.5 py-2 rounded-2xl border border-white/60 shadow-sm flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2 truncate">
-                    <span class="w-2.5 h-2.5 rounded-full bg-jerry-olive inline-block shrink-0 border border-jerry-ink"></span>
-                    <span class="font-semibold truncate" id="header-status-text">Состояние: спокойный темп и восстановление (7/10)</span>
+                    <span class="w-2 h-2 rounded-full bg-jerry-olive inline-block shrink-0"></span>
+                    <span class="font-medium truncate" id="header-status-text">Состояние: спокойный темп и восстановление (7/10)</span>
                 </div>
-                <button onclick="switchTab('quiz')" class="text-jerry-brown font-bold underline ml-2 shrink-0 hover:text-jerry-olive">
+                <button onclick="switchTab('quiz')" class="text-jerry-olive font-semibold ml-2 shrink-0 hover:underline">
                     Тест
                 </button>
             </div>
         </header>
 
-        <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ (Скроллируемая) -->
-        <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
+        <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+        <main id="main-content" class="flex-1 min-h-0 flex flex-col overflow-x-hidden">
 
             <!-- ========================================================= -->
-            <!-- МОДУЛЬ 1: ГЛАВНЫЙ ЭКРАН И ВХОДНОЙ КВИЗ «ИНДЕКС ДЖЕРРИ»    -->
+            <!-- МОДУЛЬ 1: ГЛАВНЫЙ ЭКРАН И ВХОДНОЙ КВИЗ                      -->
             <!-- ========================================================= -->
-            <section id="tab-quiz" class="tab-panel space-y-4">
-                <!-- Приветственная карточка -->
-                <div class="bg-jerry-jeansLight rounded-2xl p-4 comic-border shadow-comic relative overflow-hidden">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
-                            <span class="inline-block bg-jerry-jeans text-jerry-ink text-[11px] font-bold px-2.5 py-0.5 rounded-full comic-border mb-2">
-                                Короткий опросник
-                            </span>
-                            <h2 class="font-comic font-extrabold text-xl text-jerry-ink leading-snug">
-                                Как ты чувствуешь себя сегодня?
-                            </h2>
-                            <p class="text-xs text-jerry-ink/85 mt-1 leading-relaxed">
-                                Ответь на 4 вопроса о своём текущем состоянии — так мы подберём собеседников со схожим ритмом и границами.
-                            </p>
-                        </div>
-                    </div>
+            <section id="tab-quiz" class="tab-panel flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
+                <div class="modern-card bg-gradient-to-br from-jerry-jeansLight via-white to-jerry-sandLight/50 rounded-3xl p-4">
+                    <span class="inline-flex items-center gap-1.5 bg-white text-jerry-olive text-[11px] font-semibold px-3 py-1 rounded-full border border-jerry-ink/10 shadow-2xs mb-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-jerry-olive"></span>
+                        Короткий опросник
+                    </span>
+                    <h2 class="font-comic font-bold text-xl text-jerry-ink leading-snug">
+                        Как ты чувствуешь себя сегодня?
+                    </h2>
+                    <p class="text-xs text-jerry-ink/75 mt-1.5 leading-relaxed">
+                        Ответь на 4 вопроса о своём текущем состоянии — так мы подберём собеседников со схожим ритмом и границами.
+                    </p>
                 </div>
 
                 <!-- Контейнер Квиза -->
-                <div id="quiz-container" class="bg-white rounded-2xl p-4 comic-border shadow-comic space-y-4">
-                    <!-- Прогресс бар -->
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-xs font-bold text-jerry-brown">
+                <div id="quiz-container" class="modern-card rounded-3xl p-4 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold text-jerry-ink/70">
                             <span id="quiz-step-label">Вопрос 1 из 4</span>
-                            <span id="quiz-percent-label">25%</span>
+                            <span id="quiz-percent-label" class="text-jerry-olive font-bold">25%</span>
                         </div>
-                        <div class="w-full h-3 bg-jerry-sandLight rounded-full comic-border overflow-hidden">
-                            <div id="quiz-progress-bar" class="h-full bg-jerry-olive transition-all duration-300" style="width: 25%"></div>
+                        <div class="w-full h-2 bg-jerry-sandLight rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-jerry-olive rounded-full transition-all duration-300" style="width: 25%"></div>
                         </div>
                     </div>
 
-                    <!-- Вопрос и варианты -->
                     <div id="quiz-question-box" class="space-y-3">
-                        <h3 id="quiz-question-text" class="font-comic font-bold text-base text-jerry-ink leading-snug">
+                        <h3 id="quiz-question-text" class="font-comic font-bold text-[15px] text-jerry-ink leading-snug">
                             Загрузка вопроса...
                         </h3>
-                        <div id="quiz-options" class="space-y-2.5">
-                            <!-- Варианты рендерятся через JS -->
+                        <div id="quiz-options" class="space-y-2">
                         </div>
                     </div>
 
-                    <!-- Навигация квиза -->
-                    <div class="flex justify-between items-center pt-2 border-t border-jerry-sand">
-                        <button id="quiz-prev-btn" onclick="prevQuestion()" class="text-xs font-bold text-jerry-brown px-3 py-2 rounded-xl hover:bg-jerry-sandLight disabled:opacity-40" disabled>
+                    <div class="flex justify-between items-center pt-2.5 border-t border-jerry-ink/10">
+                        <button id="quiz-prev-btn" onclick="prevQuestion()" class="action-btn text-xs font-semibold text-jerry-ink/75 px-3 py-2 rounded-xl hover:bg-jerry-sandLight disabled:opacity-35" disabled>
                             ← Назад
                         </button>
-                        <span class="text-[11px] text-jerry-ink/60 italic">Без оценок и спешки</span>
+                        <span class="text-[11px] text-jerry-ink/55">Без оценок и спешки</span>
                     </div>
                 </div>
 
                 <!-- Блок результата квиза -->
-                <div id="quiz-result-card" class="hidden bg-jerry-sandLight rounded-2xl p-4 comic-border shadow-comic space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="bg-jerry-olive text-white text-xs font-bold px-3 py-1 rounded-full comic-border">
+                <div id="quiz-result-card" class="hidden modern-card bg-gradient-to-b from-jerry-sandLight/75 to-white rounded-3xl p-4 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="bg-jerry-olive text-white text-xs font-semibold px-3 py-1 rounded-full">
                             Профиль готов
                         </span>
-                        <span id="result-score-badge" class="font-comic font-extrabold text-sm bg-jerry-peach px-2.5 py-1 rounded-xl comic-border">
+                        <span id="result-score-badge" class="font-comic font-bold text-xs bg-jerry-peach/80 text-jerry-ink px-3 py-1 rounded-full border border-jerry-ink/10">
                             Индекс: 8/10
                         </span>
                     </div>
 
                     <div>
-                        <h3 id="result-title" class="font-comic font-extrabold text-lg text-jerry-ink">
+                        <h3 id="result-title" class="font-comic font-bold text-lg text-jerry-ink">
                             Спокойный режим и восстановление
                         </h3>
-                        <p id="result-desc" class="text-xs text-jerry-ink/85 mt-1 leading-relaxed">
+                        <p id="result-desc" class="text-xs text-jerry-ink/75 mt-1 leading-relaxed">
                             Сейчас тебе важнее всего бережный тон, отсутствие непрошеных советов и общение в комфортном темпе с людьми, которым близок похожий опыт.
                         </p>
                     </div>
 
-                    <!-- Определенные параметры -->
-                    <div class="bg-white rounded-xl p-3 comic-border space-y-2">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-jerry-brown">Отмеченные темы и формат:</div>
+                    <div class="bg-jerry-bg/90 rounded-2xl p-3 border border-jerry-ink/10 space-y-2">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-jerry-ink/60">Отмеченные темы и формат</div>
                         <div id="result-tags" class="flex flex-wrap gap-1.5">
-                            <!-- Теги из результата -->
                         </div>
                     </div>
 
                     <div class="flex gap-2 pt-1">
-                        <button onclick="switchTab('matches')" class="flex-1 bg-jerry-olive hover:bg-jerry-oliveDark text-white font-comic font-bold text-sm py-3 px-4 rounded-xl comic-btn flex items-center justify-center gap-2">
+                        <button onclick="switchTab('matches')" class="action-btn flex-1 bg-jerry-olive hover:bg-jerry-oliveDark text-white font-semibold text-xs py-3 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2">
                             <span>Подобрать собеседников</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="restartQuiz()" class="bg-white hover:bg-jerry-sandLight text-jerry-ink font-bold text-xs py-3 px-3 rounded-xl comic-btn" title="Пройти заново">
+                        <button onclick="restartQuiz()" class="action-btn bg-white hover:bg-jerry-sandLight text-jerry-ink font-semibold text-xs py-3 px-3.5 rounded-2xl border border-jerry-ink/15" title="Пройти заново">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- Карточка миссии проекта -->
-                <div class="bg-white rounded-2xl p-3.5 comic-border flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-jerry-sand flex items-center justify-center shrink-0 comic-border">
-                        <i data-lucide="heart-handshake" class="w-5 h-5 text-jerry-brown"></i>
+                <div class="modern-card rounded-2xl p-3.5 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-jerry-sandLight flex items-center justify-center shrink-0 text-jerry-brown">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
                     </div>
-                    <p class="text-[11px] text-jerry-ink/80 leading-snug">
-                        <strong>Как это работает:</strong> Разговор с людьми, которые сталкиваются с похожими трудностями, помогает снизить ощущение одиночества и выстроить взаимную поддержку.
+                    <p class="text-[11px] text-jerry-ink/75 leading-relaxed">
+                        <strong class="text-jerry-ink">Как это работает:</strong> Разговор с людьми, которые сталкиваются с похожими трудностями, помогает снизить ощущение одиночества и выстроить взаимную поддержку.
                     </p>
                 </div>
             </section>
@@ -292,158 +777,135 @@
             <!-- ========================================================= -->
             <!-- МОДУЛЬ 2: ПОДБОР ЕДИНОМЫШЛЕННИКОВ И МИКРОГРУПП (3-4 ЧЕЛ.)  -->
             <!-- ========================================================= -->
-            <section id="tab-matches" class="tab-panel hidden space-y-4">
-                <!-- Заголовок и переключатель формата (1-на-1 / Микрогруппы) -->
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h2 class="font-comic font-extrabold text-xl text-jerry-ink">Подходящие собеседники</h2>
-                        <span class="bg-jerry-jeans text-jerry-ink text-[11px] font-bold px-2.5 py-1 rounded-xl comic-border flex items-center gap-1">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Бережная среда
+            <section id="tab-matches" class="tab-panel hidden flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-comic font-bold text-xl text-jerry-ink">Подходящие собеседники</h2>
+                        <span class="bg-jerry-jeansLight text-jerry-ink text-[11px] font-semibold px-3 py-1 rounded-full border border-jerry-jeans flex items-center gap-1">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-jerry-olive"></i> Бережная среда
                         </span>
                     </div>
 
-                    <!-- Переключатель: Пары vs Микрогруппы (3-4 человека) -->
-                    <div class="grid grid-cols-2 gap-2 bg-jerry-sandLight p-1.5 rounded-2xl comic-border">
-                        <button id="mode-peers-btn" onclick="setMatchMode('peers')" class="py-2 px-3 rounded-xl font-comic font-bold text-xs bg-jerry-olive text-white comic-border shadow-comic-sm transition">
+                    <!-- Переключатель режима -->
+                    <div class="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-jerry-ink/10 shadow-2xs">
+                        <button id="mode-peers-btn" onclick="setMatchMode('peers')" class="py-2 px-3 rounded-xl font-semibold text-xs bg-jerry-olive text-white shadow-xs transition">
                             1-на-1 (Собеседники)
                         </button>
-                        <button id="mode-groups-btn" onclick="setMatchMode('groups')" class="py-2 px-3 rounded-xl font-comic font-bold text-xs text-jerry-ink hover:bg-white/60 transition">
+                        <button id="mode-groups-btn" onclick="setMatchMode('groups')" class="py-2 px-3 rounded-xl font-semibold text-xs text-jerry-ink/75 hover:bg-jerry-sandLight/60 transition">
                             Микрогруппы (3–4 чел.)
                         </button>
                     </div>
 
-                    <!-- Фильтры безопасности и состояния -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-                        <button onclick="filterMatches('all')" data-filter="all" class="filter-chip active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold comic-border bg-jerry-jeans text-jerry-ink">
+                    <!-- Фильтры -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                        <button onclick="filterMatches('all')" data-filter="all" class="filter-chip active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-jeans bg-jerry-jeans text-jerry-ink shadow-2xs transition">
                             Все совпадения
                         </button>
-                        <button onclick="filterMatches('Выгорание')" data-filter="Выгорание" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold comic-border bg-white text-jerry-ink hover:bg-jerry-sandLight">
+                        <button onclick="filterMatches('Выгорание')" data-filter="Выгорание" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-ink/10 bg-white text-jerry-ink/80 hover:bg-jerry-sandLight transition">
                             Выгорание
                         </button>
-                        <button onclick="filterMatches('Тихий чат')" data-filter="Тихий чат" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold comic-border bg-white text-jerry-ink hover:bg-jerry-sandLight">
+                        <button onclick="filterMatches('Тихий чат')" data-filter="Тихий чат" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-ink/10 bg-white text-jerry-ink/80 hover:bg-jerry-sandLight transition">
                             Тихий чат
                         </button>
-                        <button onclick="filterMatches('Самозванец')" data-filter="Самозванец" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold comic-border bg-white text-jerry-ink hover:bg-jerry-sandLight">
+                        <button onclick="filterMatches('Самозванец')" data-filter="Самозванец" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-ink/10 bg-white text-jerry-ink/80 hover:bg-jerry-sandLight transition">
                             Неуверенность в себе
                         </button>
-                        <button onclick="filterMatches('Тревожность')" data-filter="Тревожность" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold comic-border bg-white text-jerry-ink hover:bg-jerry-sandLight">
+                        <button onclick="filterMatches('Тревожность')" data-filter="Тревожность" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-ink/10 bg-white text-jerry-ink/80 hover:bg-jerry-sandLight transition">
                             Тревожность
                         </button>
                     </div>
                 </div>
 
-                <!-- Список карточек (рендерится динамически) -->
+                <!-- Список карточек -->
                 <div id="matches-list" class="space-y-3.5">
-                    <!-- Карточки участников или микрогрупп -->
                 </div>
             </section>
 
 
             <!-- ========================================================= -->
-            <!-- МОДУЛЬ 3: БЕЗОПАСНЫЙ ТЕКСТОВЫЙ ЧАТ И ГАРАЖНЫЕ ВСТРЕЧИ     -->
+            <!-- МОДУЛЬ 3: БЕЗОПАСНЫЙ ТЕКСТОВЫЙ ЧАТ И ВСТРЕЧИ                -->
             <!-- ========================================================= -->
-            <section id="tab-chat" class="tab-panel hidden flex flex-col h-[calc(100vh-215px)] md:h-[620px]">
-                <!-- Верхняя панель чата -->
-                <div class="bg-white rounded-2xl p-3 comic-border shadow-comic-sm mb-3 shrink-0">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div id="chat-partner-avatar" class="w-10 h-10 rounded-xl bg-jerry-jeans comic-border flex items-center justify-center font-comic font-extrabold text-sm shrink-0">
-                                АР
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <h3 id="chat-partner-name" class="font-comic font-bold text-sm text-jerry-ink truncate">
-                                        Артём, 24
-                                    </h3>
-                                    <span class="w-2 h-2 rounded-full bg-green-600 shrink-0"></span>
-                                </div>
-                                <p id="chat-partner-rule" class="text-[11px] text-jerry-brown font-medium truncate">
-                                    Формат: слушаем без непрошеных советов
-                                </p>
-                            </div>
+            <section id="tab-chat" class="tab-panel hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+                <!-- Список диалогов -->
+                <div id="chat-list-view" class="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
+                    <div class="flex items-end justify-between gap-3">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[.2em] text-jerry-olive font-semibold mb-1">Твоё пространство</p>
+                            <h2 class="font-comic font-bold text-2xl text-jerry-ink">Сообщения</h2>
+                            <p class="text-xs text-jerry-ink/60 mt-1">Разговоры в твоём комфортном темпе</p>
                         </div>
-
-                        <!-- Кнопка создания Гаражной встречи -->
-                        <button onclick="openGarageModal()" class="bg-jerry-sand hover:bg-jerry-peach text-jerry-ink px-2.5 py-1.5 rounded-xl comic-btn text-[11px] font-comic font-bold flex items-center gap-1 shrink-0">
-                            <i data-lucide="warehouse" class="w-3.5 h-3.5"></i>
-                            <span>Встреча</span>
-                        </button>
+                        <span class="text-[10px] bg-[#e6e5d7] text-jerry-olive px-3 py-1.5 rounded-full font-semibold shrink-0">Бережная среда</span>
                     </div>
-
-                    <!-- Триггеры собеседника -->
-                    <div id="chat-partner-triggers" class="mt-2 pt-2 border-t border-jerry-sandLight flex flex-wrap items-center gap-1 text-[10px]">
-                        <!-- Рендерится через JS -->
+                    <div class="modern-card rounded-3xl p-3">
+                        <div class="flex items-center gap-2 px-2 py-1.5 text-jerry-ink/45">
+                            <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+                            <span class="text-xs">Поиск по перепискам</span>
+                        </div>
                     </div>
-
-                    <!-- Индикатор бережной модерации -->
-                    <div class="mt-2 pt-2 border-t border-jerry-sandLight flex items-center justify-between text-[10px] text-jerry-ink/75">
-                        <span class="flex items-center gap-1 font-medium">
-                            <i data-lucide="shield" class="w-3 h-3 text-jerry-olive"></i>
-                            Модерация активна: грубость и обесценивание блокируются
-                        </span>
-                        <button onclick="showToast('Пауза включена. Вы можете вернуться к диалогу в любое удобное время.')" class="text-jerry-brown font-bold hover:underline">
-                            Пауза
-                        </button>
+                    <div id="chat-threads-list" class="modern-card rounded-3xl overflow-hidden divide-y divide-[#ddd7c8]"></div>
+                    <div class="rounded-2xl px-4 py-3 bg-[#e8e2d2] border border-[#d7cebb] text-[11px] leading-relaxed text-jerry-ink/70">
+                        <span class="font-semibold text-jerry-olive">Небольшое напоминание:</span> здесь не нужно отвечать сразу. Можно возвращаться к разговору тогда, когда появятся силы.
                     </div>
                 </div>
 
-                <!-- Окно переписки -->
-                <div id="chat-messages" class="flex-1 bg-white/80 rounded-2xl p-3 comic-border overflow-y-auto space-y-3 mb-2.5">
-                    <!-- Сообщения рендерятся через JS -->
-                </div>
-
-                <!-- Скрипты-инициаторы беседы (Ice-breakers) -->
-                <div class="mb-2 shrink-0">
-                    <div class="flex items-center gap-1 text-[10px] font-bold text-jerry-brown mb-1 px-1">
-                        <i data-lucide="sparkles" class="w-3 h-3"></i>
-                        <span>Готовые фразы для начала разговора:</span>
+                <!-- Активный экран диалога -->
+                <div id="chat-conversation-view" class="hidden chat-screen w-full bg-[#f7f3e9]">
+                    <!-- Компактная шапка чата -->
+                    <div class="chat-top-bar shrink-0 px-3.5 py-2.5 bg-[#eee8d9] border-b border-[#d8d0bf]">
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="backToChatList()" aria-label="Назад к списку чатов" class="w-9 h-9 rounded-xl bg-[#faf7ef] border border-[#d8d0bf] flex items-center justify-center text-jerry-ink shrink-0">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+                            <div id="chat-partner-avatar" class="w-9 h-9 rounded-xl bg-[#e2e5d4] border border-[#d8d0bf] flex items-center justify-center font-comic font-bold text-xs text-jerry-ink shrink-0">АР</div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 id="chat-partner-name" class="font-comic font-bold text-sm text-jerry-ink truncate">Артём, 24</h3>
+                                    <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                </div>
+                                <p id="chat-partner-rule" class="text-[10px] text-jerry-ink/60 truncate">Формат: слушаем без непрошеных советов</p>
+                            </div>
+                            <button onclick="openGarageModal()" aria-label="Предложить встречу" class="w-9 h-9 rounded-xl bg-[#faf7ef] border border-[#d8d0bf] flex items-center justify-center text-jerry-olive shrink-0">
+                                <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="showToast('Пауза включена. Вы можете вернуться к диалогу в любое удобное время.')" class="text-[10px] font-semibold text-jerry-olive px-2 py-1 shrink-0">Пауза</button>
+                        </div>
+                        <div id="chat-partner-triggers" class="mt-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-[10px]"></div>
                     </div>
-                    <div id="icebreakers-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                        <button onclick="sendIceBreaker('Привет! Хочется сегодня пообщаться спокойно, без лишней суеты и спешки. Как прошёл твой день?')"
-                            class="shrink-0 bg-jerry-jeansLight hover:bg-jerry-jeans text-jerry-ink text-[11px] font-medium px-3 py-1.5 rounded-xl comic-border transition text-left">
-                            Спокойное начало без спешки
-                        </button>
-                        <button onclick="sendIceBreaker('У меня сегодня накопилась усталость. Просто хочется поделиться, как дела, без советов, как всё исправить.')"
-                            class="shrink-0 bg-jerry-sandLight hover:bg-jerry-sand text-jerry-ink text-[11px] font-medium px-3 py-1.5 rounded-xl comic-border transition text-left">
-                            Выговориться без советов
-                        </button>
-                        <button onclick="sendIceBreaker('Иногда кажется, что я справляюсь хуже остальных. У тебя бывает похожее ощущение?')"
-                            class="shrink-0 bg-jerry-peach/60 hover:bg-jerry-peach text-jerry-ink text-[11px] font-medium px-3 py-1.5 rounded-xl comic-border transition text-left">
-                            Обсудить неуверенность в себе
-                        </button>
-                        <button onclick="sendIceBreaker('Предлагаю неспешную переписку: будем писать, когда есть силы и настроение, без ожидания мгновенного ответа.')"
-                            class="shrink-0 bg-white hover:bg-jerry-sandLight text-jerry-ink text-[11px] font-medium px-3 py-1.5 rounded-xl comic-border transition text-left">
-                            Неспешный формат переписки
-                        </button>
+
+                    <!-- Лента сообщений (растягивается и прокручивается) -->
+                    <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3.5 py-3 space-y-2.5" style="background-image:radial-gradient(rgba(91,74,49,.045) .7px, transparent .7px);background-size:8px 8px;"></div>
+
+                    <!-- Нижняя панель с быстрыми фразами и полем ввода -->
+                    <div class="chat-composer-bar shrink-0 px-3 pt-2 pb-2.5 bg-[#f2ecdf] border-t border-[#ddd5c5]">
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
+                            <button type="button" onclick="sendIceBreaker('Привет! Хочется сегодня пообщаться спокойно, без лишней суеты и спешки. Как прошёл твой день?')" class="shrink-0 bg-[#faf7ef] border border-[#ded5c3] rounded-full px-2.5 py-1 text-[10px] text-jerry-ink/75">Начать спокойно</button>
+                            <button type="button" onclick="sendIceBreaker('У меня сегодня накопилась усталость. Просто хочется поделиться, как дела, без советов, как всё исправить.')" class="shrink-0 bg-[#faf7ef] border border-[#ded5c3] rounded-full px-2.5 py-1 text-[10px] text-jerry-ink/75">Без советов</button>
+                            <button type="button" onclick="sendIceBreaker('Предлагаю неспешную переписку: будем писать, когда есть силы и настроение, без ожидания мгновенного ответа.')" class="shrink-0 bg-[#faf7ef] border border-[#ded5c3] rounded-full px-2.5 py-1 text-[10px] text-jerry-ink/75">Без спешки</button>
+                        </div>
+                        <form onsubmit="handleSendMessage(event)" class="flex gap-2 items-center">
+                            <input id="chat-input" type="text" placeholder="Напиши сообщение…" class="flex-1 min-w-0 bg-[#fffdf7] rounded-2xl px-3.5 py-2.5 text-sm border border-[#d8d0bf] focus:outline-none focus:border-jerry-olive" />
+                            <button type="submit" aria-label="Отправить" class="w-11 h-11 shrink-0 rounded-2xl bg-jerry-olive text-white flex items-center justify-center shadow-sm"><i data-lucide="send" class="w-4 h-4"></i></button>
+                        </form>
                     </div>
                 </div>
-
-                <!-- Поле ввода сообщения -->
-                <form onsubmit="handleSendMessage(event)" class="flex gap-2 shrink-0">
-                    <input id="chat-input" type="text" placeholder="Напиши сообщение..."
-                        class="flex-1 bg-white rounded-xl px-3.5 py-2.5 text-sm comic-border focus:outline-none focus:ring-2 focus:ring-jerry-olive" />
-                    <button type="submit" class="bg-jerry-olive hover:bg-jerry-oliveDark text-white px-4 py-2.5 rounded-xl comic-btn flex items-center justify-center">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                    </button>
-                </form>
             </section>
 
         </main>
 
-        <!-- НИЖНЯЯ НАВИГАЦИЯ (Таб-бар) -->
-        <nav class="bg-white border-t-[2.5px] border-jerry-ink px-3 py-2 flex justify-around items-center shrink-0 z-20">
-            <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-xl bg-jerry-jeans comic-border shadow-comic-sm text-jerry-ink font-comic font-bold text-xs">
-                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+        <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+        <nav class="glass-surface border-t border-jerry-ink/10 px-3 py-2 flex justify-around items-center shrink-0 z-20">
+            <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl bg-jerry-jeansLight text-jerry-ink font-semibold text-xs shadow-2xs transition">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-jerry-olive"></i>
                 <span>Состояние</span>
             </button>
 
-            <button onclick="switchTab('matches')" id="nav-matches" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-xl text-jerry-ink/75 hover:bg-jerry-sandLight font-comic font-bold text-xs transition">
+            <button onclick="switchTab('matches')" id="nav-matches" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl text-jerry-ink/65 hover:bg-jerry-sandLight/70 font-semibold text-xs transition">
                 <i data-lucide="users" class="w-5 h-5"></i>
                 <span>Люди</span>
             </button>
 
-            <button onclick="switchTab('chat')" id="nav-chat" class="nav-btn relative flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-xl text-jerry-ink/75 hover:bg-jerry-sandLight font-comic font-bold text-xs transition">
-                <span id="chat-badge" class="absolute top-1 right-3 w-2.5 h-2.5 bg-jerry-olive rounded-full border border-jerry-ink"></span>
+            <button onclick="switchTab('chat')" id="nav-chat" class="nav-btn relative flex flex-col items-center gap-0.5 py-1.5 px-4 rounded-2xl text-jerry-ink/65 hover:bg-jerry-sandLight/70 font-semibold text-xs transition">
+                <span id="chat-badge" class="absolute top-1 right-3 w-2 h-2 bg-jerry-olive rounded-full ring-2 ring-white"></span>
                 <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
                 <span>Чат</span>
             </button>
@@ -453,50 +915,58 @@
         <!-- ========================================================= -->
         <!-- РАЗДЕЛ ПРОФИЛЯ (Открывается по нажатию на аватарку)     -->
         <!-- ========================================================= -->
-        <div id="profile-modal" class="hidden fixed inset-0 bg-jerry-ink/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-jerry-bg w-full max-w-md rounded-3xl comic-border shadow-comic-lg max-h-[90vh] flex flex-col overflow-hidden tab-panel">
-                <div class="bg-jerry-jeansLight px-4 py-3.5 border-b-[2.5px] border-jerry-ink flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-jerry-peach comic-border flex items-center justify-center font-comic font-bold text-xs">
+        <div id="profile-modal" class="hidden fixed inset-0 bg-jerry-ink/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-jerry-bg w-full max-w-md rounded-3xl border border-jerry-ink/10 shadow-float max-h-[90vh] flex flex-col overflow-hidden tab-panel">
+                <div class="bg-gradient-to-r from-jerry-jeansLight to-jerry-sandLight px-4 py-3.5 border-b border-jerry-ink/10 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-2xl bg-jerry-peach border border-jerry-ink/10 flex items-center justify-center font-comic font-bold text-xs text-jerry-ink">
                             Я
                         </div>
                         <div>
-                            <h3 class="font-comic font-extrabold text-base text-jerry-ink">Мой профиль</h3>
-                            <p class="text-[11px] font-medium text-jerry-ink/75">Информация о себе и границы общения</p>
+                            <h3 class="font-comic font-bold text-base text-jerry-ink">Мой профиль</h3>
+                            <p class="text-[11px] font-medium text-jerry-ink/65">Информация о себе и границы общения</p>
                         </div>
                     </div>
-                    <button onclick="closeProfileModal()" class="w-8 h-8 rounded-xl bg-white comic-btn flex items-center justify-center font-bold">
+                    <button onclick="closeProfileModal()" class="action-btn w-8 h-8 rounded-xl bg-white border border-jerry-ink/10 flex items-center justify-center text-jerry-ink/75 hover:text-jerry-ink">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <form onsubmit="saveProfile(event)" class="p-4 overflow-y-auto space-y-3">
+                <form onsubmit="saveProfile(event)" class="p-4 overflow-y-auto space-y-3.5">
                     <div>
-                        <label class="block text-xs font-bold text-jerry-brown mb-1">Имя</label>
+                        <label class="block text-xs font-semibold text-jerry-ink/80 mb-1">Имя</label>
                         <input id="profile-name-input" type="text"
-                            class="w-full bg-white rounded-xl px-3 py-2 text-xs font-medium comic-border focus:outline-none focus:ring-2 focus:ring-jerry-olive" />
+                            class="w-full bg-white rounded-xl px-3.5 py-2 text-xs font-medium border border-jerry-ink/15 focus:outline-none focus:border-jerry-olive focus:ring-2 focus:ring-jerry-olive/20" />
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-jerry-brown mb-1">О себе</label>
+                        <label class="block text-xs font-semibold text-jerry-ink/80 mb-1">О себе</label>
                         <textarea id="profile-bio-input" rows="3"
-                            class="w-full bg-white rounded-xl px-3 py-2 text-xs font-medium comic-border focus:outline-none focus:ring-2 focus:ring-jerry-olive resize-none"></textarea>
+                            class="w-full bg-white rounded-xl px-3.5 py-2 text-xs font-medium border border-jerry-ink/15 focus:outline-none focus:border-jerry-olive focus:ring-2 focus:ring-jerry-olive/20 resize-none"></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-jerry-brown mb-1">Комфортный формат общения</label>
+                        <label class="block text-xs font-semibold text-jerry-ink/80 mb-1">Комфортный формат общения</label>
                         <input id="profile-style-input" type="text"
-                            class="w-full bg-white rounded-xl px-3 py-2 text-xs font-medium comic-border focus:outline-none focus:ring-2 focus:ring-jerry-olive" />
+                            class="w-full bg-white rounded-xl px-3.5 py-2 text-xs font-medium border border-jerry-ink/15 focus:outline-none focus:border-jerry-olive focus:ring-2 focus:ring-jerry-olive/20" />
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-jerry-brown mb-1">Мои триггеры (темы, которых лучше избегать)</label>
+                        <label class="block text-xs font-semibold text-jerry-ink/80 mb-1.5">Мои триггеры (темы, которых лучше избегать)</label>
                         <div id="profile-triggers-picker" class="flex flex-wrap gap-1.5">
-                            <!-- Рендерится через JS -->
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full bg-jerry-olive hover:bg-jerry-oliveDark text-white font-comic font-bold text-xs py-2.5 px-4 rounded-xl comic-btn mt-2">
+                    <div class="pt-1">
+                        <label class="block text-xs font-semibold text-jerry-ink/80 mb-1.5">Тема оформления</label>
+                        <button type="button" id="theme-toggle-btn" onclick="toggleAcidTheme()"
+                            class="action-btn w-full bg-white hover:bg-jerry-sandLight text-jerry-ink font-semibold text-xs py-2.5 px-3.5 rounded-2xl border border-jerry-ink/15 flex items-center justify-between">
+                            <span>Неоновая</span>
+                            <span id="theme-toggle-status" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-jerry-sandLight text-jerry-ink">Выкл</span>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="action-btn w-full bg-jerry-olive hover:bg-jerry-oliveDark text-white font-semibold text-xs py-2.5 px-4 rounded-2xl shadow-sm mt-2">
                         Сохранить профиль
                     </button>
                 </form>
@@ -505,99 +975,97 @@
 
 
         <!-- ========================================================= -->
-        <!-- МОДУЛЬ 4: МОДАЛЬНОЕ ОКНО КРИЗИСНОЙ ПОМОЩИ «БЕЗОПАСНЫЙ ГАРАЖ» -->
+        <!-- МОДУЛЬ 4: МОДАЛЬНОЕ ОКНО ПОМОЩИ И САМОРЕГУЛЯЦИИ            -->
         <!-- ========================================================= -->
-        <div id="crisis-modal" class="hidden fixed inset-0 bg-jerry-ink/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-jerry-bg w-full max-w-md rounded-3xl comic-border shadow-comic-lg max-h-[90vh] flex flex-col overflow-hidden tab-panel">
-                <!-- Шапка модального окна -->
-                <div class="bg-jerry-peach px-4 py-3.5 border-b-[2.5px] border-jerry-ink flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-white comic-border flex items-center justify-center">
+        <div id="crisis-modal" class="hidden fixed inset-0 bg-jerry-ink/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-jerry-bg w-full max-w-md rounded-3xl border border-jerry-ink/10 shadow-float max-h-[90vh] flex flex-col overflow-hidden tab-panel">
+                <div class="bg-gradient-to-r from-jerry-peach/75 to-jerry-sandLight px-4 py-3.5 border-b border-jerry-ink/10 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-2xl bg-white border border-jerry-ink/10 flex items-center justify-center">
                             <i data-lucide="shield-heart" class="w-5 h-5 text-jerry-brown"></i>
                         </div>
                         <div>
-                            <h3 class="font-comic font-extrabold text-base text-jerry-ink">Помощь и саморегуляция</h3>
-                            <p class="text-[11px] font-medium text-jerry-ink/80">Техники восстановления и службы поддержки</p>
+                            <h3 class="font-comic font-bold text-base text-jerry-ink">Помощь и саморегуляция</h3>
+                            <p class="text-[11px] font-medium text-jerry-ink/70">Техники восстановления и службы поддержки</p>
                         </div>
                     </div>
-                    <button onclick="closeCrisisModal()" class="w-8 h-8 rounded-xl bg-white comic-btn flex items-center justify-center font-bold">
+                    <button onclick="closeCrisisModal()" class="action-btn w-8 h-8 rounded-xl bg-white border border-jerry-ink/10 flex items-center justify-center text-jerry-ink/75 hover:text-jerry-ink">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <!-- Контент кризисного модуля -->
-                <div class="p-4 overflow-y-auto space-y-4">
-                    <div class="bg-white rounded-2xl p-3.5 comic-border">
-                        <p class="text-xs text-jerry-ink leading-relaxed">
+                <div class="p-4 overflow-y-auto space-y-3.5">
+                    <div class="modern-card rounded-2xl p-3.5">
+                        <p class="text-xs text-jerry-ink/80 leading-relaxed">
                             Если сейчас тяжело справляться с тревогой, усталостью или напряжением, можно сделать короткую паузу для дыхания или обратиться к специалистам бесплатной службы поддержки.
                         </p>
                     </div>
 
-                    <!-- Интерактивное упражнение на дыхание (Экспресс-саморегуляция) -->
-                    <div class="bg-jerry-jeansLight rounded-2xl p-4 comic-border text-center space-y-3">
+                    <!-- Квадратное дыхание -->
+                    <div class="modern-card bg-gradient-to-b from-jerry-jeansLight/75 to-white rounded-3xl p-4 text-center space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-comic font-bold text-jerry-ink">Квадратное дыхание</span>
-                            <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full comic-border">4-4-4-4 сек</span>
+                            <span class="text-xs font-bold text-jerry-ink">Квадратное дыхание</span>
+                            <span class="text-[10px] font-semibold bg-white text-jerry-ink/75 px-2.5 py-0.5 rounded-full border border-jerry-ink/10">4-4-4-4 сек</span>
                         </div>
                         <div class="flex justify-center py-2">
-                            <div id="breathing-circle" class="w-24 h-24 rounded-full bg-jerry-jeans comic-border shadow-comic flex items-center justify-center transition-all duration-1000">
-                                <span id="breathing-text" class="font-comic font-extrabold text-xs text-jerry-ink px-2">Нажми старт</span>
+                            <div id="breathing-circle" class="w-24 h-24 rounded-full bg-jerry-jeans/80 border border-jerry-ink/15 shadow-md flex items-center justify-center transition-all duration-1000">
+                                <span id="breathing-text" class="font-comic font-bold text-xs text-jerry-ink px-2">Нажми старт</span>
                             </div>
                         </div>
-                        <button id="breathing-btn" onclick="toggleBreathing()" class="bg-jerry-olive text-white font-comic font-bold text-xs px-4 py-2 rounded-xl comic-btn">
+                        <button id="breathing-btn" onclick="toggleBreathing()" class="action-btn bg-jerry-olive hover:bg-jerry-oliveDark text-white font-semibold text-xs px-4 py-2 rounded-xl shadow-sm">
                             Запустить упражнение
                         </button>
                     </div>
 
                     <!-- Техника заземления 5-4-3-2-1 -->
-                    <div class="bg-jerry-sandLight rounded-2xl p-3.5 comic-border space-y-2">
+                    <div class="modern-card bg-jerry-sandLight/65 rounded-2xl p-3.5 space-y-2">
                         <h4 class="font-comic font-bold text-sm text-jerry-ink flex items-center gap-1.5">
                             <i data-lucide="anchor" class="w-4 h-4 text-jerry-brown"></i>
                             Техника заземления «5-4-3-2-1»
                         </h4>
-                        <ul class="text-xs space-y-1.5 text-jerry-ink/90">
-                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-1.5 rounded comic-border">5</span> предметов, которые ты видишь вокруг</li>
-                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-1.5 rounded comic-border">4</span> поверхности, к которым можно прикоснуться</li>
-                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-1.5 rounded comic-border">3</span> звука, которые слышишь прямо сейчас</li>
-                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-1.5 rounded comic-border">2</span> запаха, которые ощущаешь</li>
-                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-1.5 rounded comic-border">1</span> спокойный глубокий вдох</li>
+                        <ul class="text-xs space-y-1.5 text-jerry-ink/85">
+                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-2 py-0.5 rounded-lg border border-jerry-ink/10">5</span> предметов, которые ты видишь вокруг</li>
+                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-2 py-0.5 rounded-lg border border-jerry-ink/10">4</span> поверхности, к которым можно прикоснуться</li>
+                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-2 py-0.5 rounded-lg border border-jerry-ink/10">3</span> звука, которые слышишь прямо сейчас</li>
+                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-2 py-0.5 rounded-lg border border-jerry-ink/10">2</span> запаха, которые ощущаешь</li>
+                            <li class="flex items-center gap-2"><span class="font-bold bg-white px-2 py-0.5 rounded-lg border border-jerry-ink/10">1</span> спокойный глубокий вдох</li>
                         </ul>
                     </div>
 
-                    <!-- Контакты бесплатных служб психологической поддержки -->
+                    <!-- Контакты бесплатных служб -->
                     <div class="space-y-2">
                         <h4 class="font-comic font-bold text-sm text-jerry-ink">Бесплатная психологическая помощь 24/7:</h4>
 
-                        <a href="tel:88003334434" class="block bg-white hover:bg-jerry-sandLight p-3 rounded-2xl comic-btn">
-                            <div class="flex justify-between items-center">
+                        <a href="tel:88003334434" class="modern-card action-btn block hover:bg-jerry-sandLight/40 p-3 rounded-2xl">
+                            <div class="flex justify-between items-center gap-2">
                                 <div>
-                                    <div class="font-comic font-bold text-xs text-jerry-ink">Единый телефон доверия</div>
-                                    <div class="text-[11px] text-jerry-ink/70">Круглосуточно, анонимно, бесплатно</div>
+                                    <div class="font-semibold text-xs text-jerry-ink">Единый телефон доверия</div>
+                                    <div class="text-[11px] text-jerry-ink/65">Круглосуточно, анонимно, бесплатно</div>
                                 </div>
-                                <span class="bg-jerry-olive text-white font-comic font-bold text-xs px-2.5 py-1.5 rounded-xl comic-border">
+                                <span class="bg-jerry-olive text-white font-semibold text-xs px-3 py-1.5 rounded-xl shrink-0">
                                     8-800-333-44-34
                                 </span>
                             </div>
                         </a>
 
-                        <a href="tel:88002000122" class="block bg-white hover:bg-jerry-sandLight p-3 rounded-2xl comic-btn">
-                            <div class="flex justify-between items-center">
+                        <a href="tel:88002000122" class="modern-card action-btn block hover:bg-jerry-sandLight/40 p-3 rounded-2xl">
+                            <div class="flex justify-between items-center gap-2">
                                 <div>
-                                    <div class="font-comic font-bold text-xs text-jerry-ink">Служба помощи молодёжи и студентам</div>
-                                    <div class="text-[11px] text-jerry-ink/70">Поддержка при выгорании и кризисных состояниях</div>
+                                    <div class="font-semibold text-xs text-jerry-ink">Служба помощи молодёжи и студентам</div>
+                                    <div class="text-[11px] text-jerry-ink/65">Поддержка при выгорании и кризисных состояниях</div>
                                 </div>
-                                <span class="bg-jerry-jeans text-jerry-ink font-comic font-bold text-xs px-2.5 py-1.5 rounded-xl comic-border">
+                                <span class="bg-jerry-jeansLight text-jerry-ink font-semibold text-xs px-3 py-1.5 rounded-xl border border-jerry-jeans shrink-0">
                                     8-800-200-01-22
                                 </span>
                             </div>
                         </a>
 
-                        <div class="bg-white p-3 rounded-2xl comic-border flex items-center justify-between">
+                        <div class="modern-card p-3 rounded-2xl flex items-center justify-between gap-2">
                             <div>
-                                <div class="font-comic font-bold text-xs text-jerry-ink">Онлайн-чат «Твоя территория»</div>
-                                <div class="text-[11px] text-jerry-ink/70">Текстовая помощь, если удобнее написать</div>
+                                <div class="font-semibold text-xs text-jerry-ink">Онлайн-чат «Твоя территория»</div>
+                                <div class="text-[11px] text-jerry-ink/65">Текстовая помощь, если удобнее написать</div>
                             </div>
-                            <button onclick="copySupportLink()" class="bg-jerry-sand px-2.5 py-1.5 rounded-xl comic-btn text-xs font-bold shrink-0">
+                            <button onclick="copySupportLink()" class="action-btn bg-jerry-sandLight hover:bg-jerry-sand/60 text-jerry-ink px-3 py-1.5 rounded-xl border border-jerry-ink/10 text-xs font-semibold shrink-0">
                                 Скопировать
                             </button>
                         </div>
@@ -608,38 +1076,38 @@
 
 
         <!-- ========================================================= -->
-        <!-- МОДАЛЬНОЕ ОКНО: СОЗДАНИЕ «ГАРАЖНОЙ ВСТРЕЧИ» / КЛУБА       -->
+        <!-- МОДАЛЬНОЕ ОКНО: ПРЕДЛОЖИТЬ ВСТРЕЧУ                        -->
         <!-- ========================================================= -->
-        <div id="garage-modal" class="hidden fixed inset-0 bg-jerry-ink/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-jerry-bg w-full max-w-sm rounded-3xl comic-border shadow-comic-lg p-4 space-y-3.5 tab-panel">
+        <div id="garage-modal" class="hidden fixed inset-0 bg-jerry-ink/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-jerry-bg w-full max-w-sm rounded-3xl border border-jerry-ink/10 shadow-float p-4 space-y-3.5 tab-panel">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-comic font-extrabold text-lg text-jerry-ink flex items-center gap-2">
-                        <i data-lucide="warehouse" class="w-5 h-5 text-jerry-brown"></i>
+                    <h3 class="font-comic font-bold text-lg text-jerry-ink flex items-center gap-2">
+                        <i data-lucide="calendar-heart" class="w-5 h-5 text-jerry-brown"></i>
                         Предложить встречу
                     </h3>
-                    <button onclick="closeGarageModal()" class="w-8 h-8 rounded-xl bg-white comic-btn flex items-center justify-center">
+                    <button onclick="closeGarageModal()" class="action-btn w-8 h-8 rounded-xl bg-white border border-jerry-ink/10 flex items-center justify-center text-jerry-ink/75 hover:text-jerry-ink">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <p class="text-xs text-jerry-ink/80 leading-relaxed">
+                <p class="text-xs text-jerry-ink/70 leading-relaxed">
                     Выберите спокойный формат встречи без давления и обязательств.
                 </p>
                 <div class="space-y-2">
-                    <button onclick="sendGarageInvite('Неспешная прогулка в парке на 30 минут без спешки')" class="w-full text-left bg-white hover:bg-jerry-jeansLight p-3 rounded-xl comic-btn text-xs font-bold">
+                    <button onclick="sendGarageInvite('Неспешная прогулка в парке на 30 минут без спешки')" class="action-btn w-full text-left bg-white hover:bg-jerry-jeansLight/60 p-3 rounded-2xl border border-jerry-ink/10 shadow-2xs text-xs font-semibold text-jerry-ink">
                         Неспешная прогулка в парке на 30 минут
                     </button>
-                    <button onclick="sendGarageInvite('Кофе или чай в тихом месте на полчаса')" class="w-full text-left bg-white hover:bg-jerry-jeansLight p-3 rounded-xl comic-btn text-xs font-bold">
+                    <button onclick="sendGarageInvite('Кофе или чай в тихом месте на полчаса')" class="action-btn w-full text-left bg-white hover:bg-jerry-jeansLight/60 p-3 rounded-2xl border border-jerry-ink/10 shadow-2xs text-xs font-semibold text-jerry-ink">
                         Кофе или чай в тихом месте на полчаса
                     </button>
-                    <button onclick="sendGarageInvite('Совместный онлайн-просмотр фильма или эпизода в спокойной обстановке')" class="w-full text-left bg-white hover:bg-jerry-jeansLight p-3 rounded-xl comic-btn text-xs font-bold">
+                    <button onclick="sendGarageInvite('Совместный онлайн-просмотр фильма или эпизода в спокойной обстановке')" class="action-btn w-full text-left bg-white hover:bg-jerry-jeansLight/60 p-3 rounded-2xl border border-jerry-ink/10 shadow-2xs text-xs font-semibold text-jerry-ink">
                         Совместный онлайн-просмотр фильма или эпизода
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Всплывающее уведомление (Toast вместо alert) -->
-        <div id="toast-box" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-jerry-ink text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg z-50 max-w-[90%] text-center">
+        <!-- Всплывающее уведомление -->
+        <div id="toast-box" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-jerry-ink/95 backdrop-blur-xs text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg z-50 max-w-[90%] text-center">
         </div>
 
     </div>
@@ -662,7 +1130,8 @@
             triggers: ["Непрошеные советы", "Оценка и критика"]
         };
 
-        // Данные квиза «Индекс Джерри» (Модуль 1)
+        let isAcidTheme = false;
+
         const quizData = [
             {
                 question: "1. Как ты ощущаешь себя на фоне высоких темпов и постоянных ожиданий вокруг?",
@@ -698,14 +1167,13 @@
             }
         ];
 
-        // Данные кандидатов (Peer-to-peer 1-на-1) и Микрогрупп (3-4 человека) (Модуль 2)
         const peersData = [
             {
                 id: "p1",
                 name: "Артём, 24",
                 dimension: "Санкт-Петербург",
                 match: 94,
-                avatarBg: "bg-jerry-jeans",
+                avatarBg: "bg-jerry-jeansLight text-jerry-ink",
                 initials: "АР",
                 status: "Индекс состояния: 8/10 • Спокойный темп",
                 bio: "Устал от постоянной гонки и перегрузок. Ищу собеседника, с которым можно честно поговорить о том, как прошёл день, без давления и советов.",
@@ -718,7 +1186,7 @@
                 name: "Лена, 21",
                 dimension: "Москва",
                 match: 89,
-                avatarBg: "bg-jerry-peach",
+                avatarBg: "bg-jerry-peach/65 text-jerry-ink",
                 initials: "ЛН",
                 status: "Индекс состояния: 7/10 • Ищу поддержку",
                 bio: "Учусь и переживаю период высокой тревожности. Ценю открытость, доброжелательность и ясную коммуникацию без недомолвок.",
@@ -731,7 +1199,7 @@
                 name: "Макс, 27",
                 dimension: "Казань",
                 match: 86,
-                avatarBg: "bg-jerry-sand",
+                avatarBg: "bg-jerry-sandLight text-jerry-ink",
                 initials: "МК",
                 status: "Индекс состояния: 9/10 • Восстановление",
                 bio: "Прохожу через этап перемен и хочу сбавить обороты. Предпочитаю спокойные беседы, прогулки и общение без лишнего напряжения.",
@@ -760,7 +1228,7 @@
                 name: "Группа «Спокойный круг»",
                 membersCount: "3 / 4 участника",
                 match: 91,
-                avatarBg: "bg-jerry-jeans",
+                avatarBg: "bg-jerry-jeansLight text-jerry-ink",
                 initials: "СК",
                 status: "Микрогруппа • Тревожность и неуверенность",
                 bio: "Пространство для обсуждения волнений, самокритики и повседневных задач в атмосфере взаимного уважения.",
@@ -770,7 +1238,6 @@
             }
         ];
 
-        // Состояние приложения
         let currentQuestion = 0;
         let userAnswers = [];
         let currentMatchMode = 'peers';
@@ -782,7 +1249,15 @@
             triggers: ["Вопросы о работе и учёбе", "Давление и срочность"]
         };
 
-        // Сообщения в чате
+        let chatDetailOpen = false;
+        let chatThreads = [
+            { name: "Артём, 24", initials: "АР", rule: "Слушаем без непрошеных советов", triggers: ["Вопросы о работе и учёбе", "Давление и срочность"], preview: "Привет! Рад, что мы совпали. Сегодня у меня довольно спокойный день…", time: "16:40", unread: true },
+            { name: "Лена, 21", initials: "ЛН", rule: "Бережные разговоры и поддержка", triggers: ["Непрошеные советы", "Оценка и критика"], preview: "Спасибо, что поделилась. Я тебя понимаю 💛", time: "Вчера", unread: false },
+            { name: "Макс, 27", initials: "МК", rule: "Спокойный тон без спешки", triggers: ["Семейные конфликты"], preview: "Может, как-нибудь прогуляемся?", time: "Вт", unread: false },
+            { name: "Вечерний отдых", initials: "ВО", rule: "Микрогруппа поддержки", triggers: ["Оценка и критика"], preview: "А как у вас прошёл сегодняшний день?", time: "Пн", unread: false }
+        ];
+        let threadHistories = {};
+
         let chatHistory = [
             {
                 sender: "system",
@@ -796,22 +1271,47 @@
             }
         ];
 
-        // Инициализация при загрузке
         window.onload = function () {
             lucide.createIcons();
             updateHeaderProfileSub();
+            updateThemeToggleUI();
             renderQuizQuestion();
             renderMatches();
+            renderChatList();
             renderChatPartnerTriggers();
             renderChatMessages();
         };
 
-        // --- ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ---
+        function toggleAcidTheme() {
+            isAcidTheme = !isAcidTheme;
+            document.body.classList.toggle('acid-toon-theme', isAcidTheme);
+            updateThemeToggleUI();
+            showToast(isAcidTheme ? "Включена неоновая тема." : "Возвращена спокойная тема.");
+        }
+
+        function updateThemeToggleUI() {
+            const status = document.getElementById('theme-toggle-status');
+            if (!status) return;
+            status.textContent = isAcidTheme ? "Вкл" : "Выкл";
+            if (isAcidTheme) {
+                status.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#a8ff00] text-[#090c08]";
+            } else {
+                status.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-jerry-sandLight text-jerry-ink";
+            }
+        }
+
+        function syncTopHeaderVisibility() {
+            const topHeader = document.getElementById('app-top-header');
+            if (!topHeader) return;
+            topHeader.classList.toggle('hidden', chatDetailOpen);
+        }
+
         function openProfileModal() {
             document.getElementById('profile-name-input').value = userProfile.name;
             document.getElementById('profile-bio-input').value = userProfile.bio;
             document.getElementById('profile-style-input').value = userProfile.style;
             renderProfileTriggersPicker();
+            updateThemeToggleUI();
             document.getElementById('profile-modal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -826,8 +1326,10 @@
                 const active = userProfile.triggers.includes(tr);
                 return `
                     <button type="button" onclick="toggleProfileTrigger('${tr.replace(/'/g, "\\'")}')"
-                        class="px-2.5 py-1 rounded-full text-[11px] font-bold comic-border transition ${
-                            active ? 'bg-jerry-peach text-jerry-ink' : 'bg-white text-jerry-ink/75 hover:bg-jerry-sandLight'
+                        class="action-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition ${
+                            active
+                                ? 'bg-jerry-peach/70 text-jerry-ink border-jerry-brown/35'
+                                : 'bg-white text-jerry-ink/70 border-jerry-ink/10 hover:bg-jerry-sandLight'
                         }">
                         ${active ? '✓ ' : ''}${tr}
                     </button>
@@ -862,12 +1364,15 @@
             }
         }
 
-        // --- НАВИГАЦИЯ МЕЖДУ ВКЛАДКАМИ ---
         function switchTab(tabName) {
-            document.querySelectorAll('.tab-panel').forEach(el => {
-                if (!el.closest('#crisis-modal') && !el.closest('#garage-modal') && !el.closest('#profile-modal')) {
-                    el.classList.add('hidden');
-                }
+            if (tabName !== 'chat') {
+                chatDetailOpen = false;
+                document.getElementById('chat-conversation-view')?.classList.add('hidden');
+                syncTopHeaderVisibility();
+            }
+
+            document.querySelectorAll('#main-content > section.tab-panel').forEach(el => {
+                el.classList.add('hidden');
             });
 
             const target = document.getElementById(`tab-${tabName}`);
@@ -876,24 +1381,28 @@
             }
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('bg-jerry-jeans', 'comic-border', 'shadow-comic-sm', 'text-jerry-ink');
-                btn.classList.add('text-jerry-ink/75');
+                btn.classList.remove('bg-jerry-jeansLight', 'text-jerry-ink', 'shadow-2xs');
+                btn.classList.add('text-jerry-ink/65', 'hover:bg-jerry-sandLight/70');
+                const icon = btn.querySelector('svg');
+                if (icon) icon.classList.remove('text-jerry-olive');
             });
 
             const activeBtn = document.getElementById(`nav-${tabName}`);
             if (activeBtn) {
-                activeBtn.classList.add('bg-jerry-jeans', 'comic-border', 'shadow-comic-sm', 'text-jerry-ink');
-                activeBtn.classList.remove('text-jerry-ink/75');
+                activeBtn.classList.add('bg-jerry-jeansLight', 'text-jerry-ink', 'shadow-2xs');
+                activeBtn.classList.remove('text-jerry-ink/65', 'hover:bg-jerry-sandLight/70');
+                const icon = activeBtn.querySelector('svg');
+                if (icon) icon.classList.add('text-jerry-olive');
             }
 
             if (tabName === 'chat') {
+                if (!chatDetailOpen) showChatList();
                 const badge = document.getElementById('chat-badge');
                 if (badge) badge.classList.add('hidden');
                 scrollToBottomChat();
             }
         }
 
-        // --- МОДУЛЬ 1: ЛОГИКА КВИЗА «ИНДЕКС ДЖЕРРИ» ---
         function renderQuizQuestion() {
             const q = quizData[currentQuestion];
             document.getElementById('quiz-step-label').textContent = `Вопрос ${currentQuestion + 1} из ${quizData.length}`;
@@ -909,12 +1418,14 @@
             q.options.forEach((opt, idx) => {
                 const isSelected = userAnswers[currentQuestion]?.index === idx;
                 const btn = document.createElement('button');
-                btn.className = `w-full text-left p-3 rounded-xl comic-btn text-xs font-medium flex items-center justify-between gap-2 ${
-                    isSelected ? 'bg-jerry-jeans font-bold' : 'bg-jerry-bg hover:bg-jerry-sandLight'
+                btn.className = `action-btn w-full text-left p-3 rounded-2xl border text-xs font-medium flex items-center justify-between gap-2 ${
+                    isSelected
+                        ? 'bg-jerry-jeansLight border-jerry-jeans font-semibold text-jerry-ink'
+                        : 'bg-jerry-bg/70 hover:bg-jerry-sandLight/70 border-jerry-ink/10 text-jerry-ink'
                 }`;
                 btn.innerHTML = `
                     <span>${opt.text}</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white comic-border shrink-0">${opt.tag}</span>
+                    <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-jerry-ink/75 border border-jerry-ink/10 shrink-0">${opt.tag}</span>
                 `;
                 btn.onclick = () => selectQuizOption(idx, opt);
                 optionsBox.appendChild(btn);
@@ -968,7 +1479,7 @@
 
             const tagsContainer = document.getElementById('result-tags');
             tagsContainer.innerHTML = uniqueTags.map(tag => `
-                <span class="bg-jerry-jeansLight text-jerry-ink text-xs font-bold px-2.5 py-1 rounded-lg comic-border">
+                <span class="bg-jerry-jeansLight text-jerry-ink text-xs font-semibold px-3 py-1 rounded-full border border-jerry-jeans/60">
                     #${tag}
                 </span>
             `).join('');
@@ -984,18 +1495,17 @@
             renderQuizQuestion();
         }
 
-        // --- МОДУЛЬ 2: ПОДБОР ЕДИНОМЫШЛЕННИКОВ И МИКРОГРУПП ---
         function setMatchMode(mode) {
             currentMatchMode = mode;
             const peersBtn = document.getElementById('mode-peers-btn');
             const groupsBtn = document.getElementById('mode-groups-btn');
 
             if (mode === 'peers') {
-                peersBtn.className = "py-2 px-3 rounded-xl font-comic font-bold text-xs bg-jerry-olive text-white comic-border shadow-comic-sm transition";
-                groupsBtn.className = "py-2 px-3 rounded-xl font-comic font-bold text-xs text-jerry-ink hover:bg-white/60 transition";
+                peersBtn.className = "py-2 px-3 rounded-xl font-semibold text-xs bg-jerry-olive text-white shadow-xs transition";
+                groupsBtn.className = "py-2 px-3 rounded-xl font-semibold text-xs text-jerry-ink/75 hover:bg-jerry-sandLight/60 transition";
             } else {
-                groupsBtn.className = "py-2 px-3 rounded-xl font-comic font-bold text-xs bg-jerry-olive text-white comic-border shadow-comic-sm transition";
-                peersBtn.className = "py-2 px-3 rounded-xl font-comic font-bold text-xs text-jerry-ink hover:bg-white/60 transition";
+                groupsBtn.className = "py-2 px-3 rounded-xl font-semibold text-xs bg-jerry-olive text-white shadow-xs transition";
+                peersBtn.className = "py-2 px-3 rounded-xl font-semibold text-xs text-jerry-ink/75 hover:bg-jerry-sandLight/60 transition";
             }
             renderMatches();
         }
@@ -1004,11 +1514,9 @@
             currentFilter = tag;
             document.querySelectorAll('.filter-chip').forEach(chip => {
                 if (chip.dataset.filter === tag) {
-                    chip.classList.remove('bg-white');
-                    chip.classList.add('bg-jerry-jeans');
+                    chip.className = "filter-chip active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-jeans bg-jerry-jeans text-jerry-ink shadow-2xs transition";
                 } else {
-                    chip.classList.remove('bg-jerry-jeans');
-                    chip.classList.add('bg-white');
+                    chip.className = "filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-jerry-ink/10 bg-white text-jerry-ink/80 hover:bg-jerry-sandLight transition";
                 }
             });
             renderMatches();
@@ -1024,10 +1532,10 @@
 
             if (filtered.length === 0) {
                 list.innerHTML = `
-                    <div class="bg-white rounded-2xl p-6 comic-border text-center space-y-2">
-                        <p class="font-comic font-bold text-sm">По выбранному фильтру пока нет вариантов</p>
-                        <p class="text-xs text-jerry-ink/70">Попробуйте сбросить фильтр, чтобы посмотреть всех доступных собеседников.</p>
-                        <button onclick="filterMatches('all')" class="bg-jerry-jeans px-3 py-1.5 rounded-xl comic-btn text-xs font-bold mt-2">
+                    <div class="modern-card rounded-3xl p-6 text-center space-y-2">
+                        <p class="font-comic font-bold text-sm text-jerry-ink">По выбранному фильтру пока нет вариантов</p>
+                        <p class="text-xs text-jerry-ink/65">Попробуйте сбросить фильтр, чтобы посмотреть всех доступных собеседников.</p>
+                        <button onclick="filterMatches('all')" class="action-btn bg-jerry-jeans px-3.5 py-1.5 rounded-xl text-xs font-semibold text-jerry-ink mt-2">
                             Показать всех
                         </button>
                     </div>
@@ -1036,37 +1544,36 @@
             }
 
             list.innerHTML = filtered.map(item => `
-                <article class="bg-white rounded-2xl p-4 comic-border shadow-comic space-y-3">
+                <article class="modern-card rounded-3xl p-4 space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl ${item.avatarBg} comic-border flex items-center justify-center font-comic font-extrabold text-base shrink-0">
+                            <div class="w-12 h-12 rounded-2xl ${item.avatarBg} border border-jerry-ink/10 flex items-center justify-center font-comic font-bold text-sm shrink-0">
                                 ${item.initials}
                             </div>
                             <div>
-                                <h3 class="font-comic font-extrabold text-base text-jerry-ink leading-tight">${item.name}</h3>
-                                <p class="text-[11px] font-bold text-jerry-brown mt-0.5">
+                                <h3 class="font-comic font-bold text-base text-jerry-ink leading-tight">${item.name}</h3>
+                                <p class="text-[11px] font-medium text-jerry-ink/65 mt-0.5">
                                     ${item.dimension || item.membersCount}
                                 </p>
                             </div>
                         </div>
-                        <div class="bg-jerry-sandLight px-2.5 py-1 rounded-xl comic-border text-right shrink-0">
-                            <div class="font-comic font-extrabold text-xs text-jerry-olive">${item.match}%</div>
-                            <div class="text-[9px] font-bold uppercase text-jerry-ink/70">совпадение</div>
+                        <div class="bg-jerry-sandLight/80 px-3 py-1.5 rounded-2xl border border-jerry-ink/10 text-right shrink-0">
+                            <div class="font-comic font-bold text-xs text-jerry-olive">${item.match}%</div>
+                            <div class="text-[9px] font-semibold uppercase tracking-wide text-jerry-ink/60">совпадение</div>
                         </div>
                     </div>
 
-                    <div class="bg-jerry-bg px-2.5 py-1.5 rounded-xl border border-jerry-sand text-[11px] font-semibold text-jerry-ink">
+                    <div class="bg-jerry-bg px-3 py-2 rounded-2xl border border-jerry-ink/8 text-[11px] font-medium text-jerry-ink/85">
                         ${item.status}
                     </div>
 
-                    <p class="text-xs text-jerry-ink/85 leading-relaxed">
+                    <p class="text-xs text-jerry-ink/80 leading-relaxed">
                         ${item.bio}
                     </p>
 
-                    <!-- Теги триггеров и состояния -->
                     <div class="flex flex-wrap gap-1.5">
                         ${item.tags.map(t => `
-                            <span class="bg-jerry-jeansLight text-jerry-ink text-[11px] font-bold px-2.5 py-0.5 rounded-full comic-border">
+                            <span class="bg-jerry-jeansLight text-jerry-ink text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-jerry-jeans/50">
                                 ${t}
                             </span>
                         `).join('')}
@@ -1074,24 +1581,23 @@
 
                     <!-- Триггеры собеседника -->
                     <div class="space-y-1">
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-jerry-brown">Триггеры (не затрагивать):</div>
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-jerry-ink/60">Триггеры (не затрагивать)</div>
                         <div class="flex flex-wrap gap-1.5">
                             ${(item.triggers || []).map(tr => `
-                                <span class="bg-jerry-peach/70 text-jerry-ink text-[11px] font-bold px-2.5 py-0.5 rounded-full comic-border">
+                                <span class="bg-jerry-peach/65 text-jerry-ink text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-jerry-brown/20">
                                     ${tr}
                                 </span>
                             `).join('')}
                         </div>
                     </div>
 
-                    <!-- Правило коммуникации -->
-                    <div class="text-[11px] text-jerry-brown bg-jerry-sandLight/70 p-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="message-square-heart" class="w-3.5 h-3.5 shrink-0"></i>
+                    <div class="text-[11px] text-jerry-ink/75 bg-jerry-sandLight/60 px-3 py-2 rounded-2xl flex items-center gap-2">
+                        <i data-lucide="message-square-heart" class="w-3.5 h-3.5 text-jerry-olive shrink-0"></i>
                         <span>${item.style}</span>
                     </div>
 
                     <button onclick="openChatWith('${item.name.replace(/'/g, "\\'")}', '${item.initials}', '${item.style.replace(/'/g, "\\'")}', '${encodeURIComponent(JSON.stringify(item.triggers || []))}')"
-                        class="w-full bg-jerry-olive hover:bg-jerry-oliveDark text-white font-comic font-bold text-xs py-2.5 px-4 rounded-xl comic-btn flex items-center justify-center gap-2">
+                        class="action-btn w-full bg-jerry-olive hover:bg-jerry-oliveDark text-white font-semibold text-xs py-2.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         <span>Открыть чат</span>
                     </button>
@@ -1101,7 +1607,43 @@
             lucide.createIcons();
         }
 
-        // --- МОДУЛЬ 3: БЕЗОПАСНЫЙ ЧАТ И ICE-BREAKERS ---
+        function renderChatList() {
+            const list = document.getElementById('chat-threads-list');
+            if (!list) return;
+            list.innerHTML = chatThreads.map((thread, index) => `
+                <button type="button" onclick="openThreadByIndex(${index})">
+                    <span class="thread-avatar">${thread.initials}</span>
+                    <span class="min-w-0 flex-1">
+                        <span class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-[13px] text-jerry-ink truncate">${thread.name}</strong>
+                            <span class="text-[10px] text-jerry-ink/45 shrink-0">${thread.time || ''}</span>
+                        </span>
+                        <span class="thread-preview block">${thread.preview || 'Начните разговор в удобном темпе'}</span>
+                    </span>
+                    ${thread.unread ? '<span class="w-2 h-2 rounded-full bg-jerry-olive shrink-0"></span>' : '<i data-lucide="chevron-right" class="w-4 h-4 text-jerry-ink/25 shrink-0"></i>'}
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function showChatList() {
+            chatDetailOpen = false;
+            document.getElementById('chat-list-view')?.classList.remove('hidden');
+            document.getElementById('chat-conversation-view')?.classList.add('hidden');
+            syncTopHeaderVisibility();
+            renderChatList();
+        }
+
+        function backToChatList() {
+            showChatList();
+        }
+
+        function openThreadByIndex(index) {
+            const thread = chatThreads[index];
+            if (!thread) return;
+            openChatWith(thread.name, thread.initials, thread.rule, encodeURIComponent(JSON.stringify(thread.triggers || [])));
+        }
+
         function openChatWith(name, initials, rule, encodedTriggers) {
             const parsedTriggers = encodedTriggers ? JSON.parse(decodeURIComponent(encodedTriggers)) : [];
             activeChatPartner = { name, initials, rule, triggers: parsedTriggers };
@@ -1110,20 +1652,28 @@
             document.getElementById('chat-partner-rule').textContent = rule;
             renderChatPartnerTriggers();
 
-            chatHistory = [
-                {
-                    sender: "system",
-                    text: `Открыт диалог: ${name}. Здесь можно общаться в спокойном ритме без давления и непрошеных советов.`
-                },
-                {
-                    sender: "partner",
-                    name: name.split(',')[0],
-                    time: "Сейчас",
-                    text: "Привет! Рад начать общение. Можно выбрать готовую фразу для старта или написать своими словами."
-                }
-            ];
-
+            let thread = chatThreads.find(t => t.name === name);
+            if (!thread) {
+                thread = { name, initials, rule, triggers: parsedTriggers, preview: 'Новый разговор', time: 'Сейчас', unread: false };
+                chatThreads.unshift(thread);
+            }
+            thread.unread = false;
+            if (!threadHistories[name]) {
+                threadHistories[name] = name.startsWith('Артём') ? [
+                    { sender: 'system', text: 'Совпадение 94% по параметрам: «Выгорание», «Тихий чат», «Без советов». Общайтесь в удобном темпе.' },
+                    { sender: 'partner', name: 'Артём', time: '16:40', text: 'Привет! Рад, что мы совпали. Сегодня у меня довольно спокойный день и невысокий уровень сил, так что отвечать можно без спешки.' }
+                ] : [
+                    { sender: 'system', text: `Открыт диалог: ${name}. Здесь можно общаться в спокойном ритме без давления и непрошеных советов.` },
+                    { sender: 'partner', name: name.split(',')[0], time: 'Сейчас', text: 'Привет! Рад начать общение. Можно выбрать готовую фразу для старта или написать своими словами.' }
+                ];
+            }
+            chatHistory = threadHistories[name];
+            chatDetailOpen = true;
+            document.getElementById('chat-list-view').classList.add('hidden');
+            document.getElementById('chat-conversation-view').classList.remove('hidden');
+            syncTopHeaderVisibility();
             renderChatMessages();
+            lucide.createIcons();
             switchTab('chat');
         }
 
@@ -1132,11 +1682,11 @@
             if (!box) return;
             const list = activeChatPartner.triggers || [];
             if (!list.length) {
-                box.innerHTML = `<span class="text-jerry-ink/60 font-medium">Триггеры не указаны</span>`;
+                box.innerHTML = `<span class="text-jerry-ink/55 font-medium">Триггеры не указаны</span>`;
                 return;
             }
-            box.innerHTML = `<span class="font-bold text-jerry-brown mr-0.5">Триггеры:</span>` + list.map(tr => `
-                <span class="bg-jerry-peach/70 text-jerry-ink font-bold px-2 py-0.5 rounded-full border border-jerry-ink">
+            box.innerHTML = `<span class="font-semibold text-jerry-ink/60 mr-0.5 shrink-0">Триггеры:</span>` + list.map(tr => `
+                <span class="bg-jerry-peach/65 text-jerry-ink font-semibold px-2 py-0.5 rounded-full border border-jerry-brown/20 shrink-0">
                     ${tr}
                 </span>
             `).join('');
@@ -1147,7 +1697,7 @@
             box.innerHTML = chatHistory.map(msg => {
                 if (msg.sender === 'system') {
                     return `
-                        <div class="bg-jerry-sandLight text-jerry-ink/80 text-[11px] p-2.5 rounded-xl comic-border text-center leading-snug">
+                        <div class="bg-jerry-sandLight/85 text-jerry-ink/75 text-[11px] px-3 py-2 rounded-2xl border border-jerry-ink/8 text-center leading-relaxed">
                             ${msg.text}
                         </div>
                     `;
@@ -1155,19 +1705,19 @@
                 if (msg.sender === 'me') {
                     return `
                         <div class="flex flex-col items-end">
-                            <div class="bg-jerry-olive text-white text-xs p-3 rounded-2xl rounded-br-none comic-border max-w-[85%] leading-relaxed shadow-comic-sm">
+                            <div class="bg-jerry-olive text-white text-xs px-3.5 py-2.5 rounded-2xl rounded-br-sm max-w-[85%] leading-relaxed shadow-xs break-words">
                                 ${msg.text}
                             </div>
-                            <span class="text-[10px] text-jerry-ink/60 mt-1 mr-1">Вы • ${msg.time}</span>
+                            <span class="text-[10px] text-jerry-ink/50 mt-1 mr-1">Вы • ${msg.time}</span>
                         </div>
                     `;
                 }
                 return `
                     <div class="flex flex-col items-start">
-                        <div class="bg-jerry-jeansLight text-jerry-ink text-xs p-3 rounded-2xl rounded-bl-none comic-border max-w-[85%] leading-relaxed shadow-comic-sm">
+                        <div class="bg-white text-jerry-ink text-xs px-3.5 py-2.5 rounded-2xl rounded-bl-sm border border-jerry-ink/10 max-w-[85%] leading-relaxed shadow-2xs break-words">
                             ${msg.text}
                         </div>
-                        <span class="text-[10px] text-jerry-ink/60 mt-1 ml-1">${msg.name} • ${msg.time}</span>
+                        <span class="text-[10px] text-jerry-ink/50 mt-1 ml-1">${msg.name} • ${msg.time}</span>
                     </div>
                 `;
             }).join('');
@@ -1196,11 +1746,17 @@
             }
 
             appendUserMessage(text);
+            const thread = chatThreads.find(t => t.name === activeChatPartner.name);
+            if (thread) { thread.preview = `Вы: ${text}`; thread.time = 'Сейчас'; }
+            threadHistories[activeChatPartner.name] = chatHistory;
             input.value = '';
         }
 
         function sendIceBreaker(phrase) {
             appendUserMessage(phrase);
+            const thread = chatThreads.find(t => t.name === activeChatPartner.name);
+            if (thread) { thread.preview = `Вы: ${phrase}`; thread.time = 'Сейчас'; }
+            threadHistories[activeChatPartner.name] = chatHistory;
         }
 
         function appendUserMessage(text) {
@@ -1231,7 +1787,6 @@
             }, 900);
         }
 
-        // --- ГАРАЖНЫЕ ВСТРЕЧИ ---
         function openGarageModal() {
             document.getElementById('garage-modal').classList.remove('hidden');
         }
@@ -1245,7 +1800,6 @@
             appendUserMessage(`Предложение встречи: ${inviteText}`);
         }
 
-        // --- МОДУЛЬ 4: КРИЗИСНАЯ ПОМОЩЬ «БЕЗОПАСНЫЙ ГАРАЖ» ---
         let breathingInterval = null;
         let isBreathing = false;
 
@@ -1275,8 +1829,8 @@
             btn.textContent = "Остановить";
 
             const phases = [
-                { label: "Вдох (4с)", scale: "scale-125", bg: "bg-jerry-olive text-white" },
-                { label: "Пауза (4с)", scale: "scale-125", bg: "bg-jerry-sand text-jerry-ink" },
+                { label: "Вдох (4с)", scale: "scale-115", bg: "bg-jerry-olive text-white" },
+                { label: "Пауза (4с)", scale: "scale-115", bg: "bg-jerry-sand text-jerry-ink" },
                 { label: "Выдох (4с)", scale: "scale-95", bg: "bg-jerry-jeans text-jerry-ink" },
                 { label: "Пауза (4с)", scale: "scale-95", bg: "bg-jerry-peach text-jerry-ink" }
             ];
@@ -1285,7 +1839,7 @@
             const runPhase = () => {
                 const p = phases[step % phases.length];
                 text.textContent = p.label;
-                circle.className = `w-24 h-24 rounded-full comic-border shadow-comic flex items-center justify-center transition-all duration-1000 ${p.scale} ${p.bg}`;
+                circle.className = `w-24 h-24 rounded-full border border-jerry-ink/15 shadow-md flex items-center justify-center transition-all duration-1000 ${p.scale} ${p.bg}`;
                 step++;
             };
 
@@ -1301,7 +1855,7 @@
             const text = document.getElementById('breathing-text');
             if (btn) btn.textContent = "Запустить упражнение";
             if (text) text.textContent = "Нажми старт";
-            if (circle) circle.className = "w-24 h-24 rounded-full bg-jerry-jeans comic-border shadow-comic flex items-center justify-center transition-all duration-1000";
+            if (circle) circle.className = "w-24 h-24 rounded-full bg-jerry-jeans/80 border border-jerry-ink/15 shadow-md flex items-center justify-center transition-all duration-1000";
         }
 
         function copySupportLink() {
@@ -1314,7 +1868,6 @@
             showToast("Ссылка на чат «Твоя территория» скопирована.");
         }
 
-        // Уведомление-тост
         function showToast(message) {
             const toast = document.getElementById('toast-box');
             toast.textContent = message;
